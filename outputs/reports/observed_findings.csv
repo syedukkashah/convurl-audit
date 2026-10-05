@@ -1,0 +1,2 @@
+finding_id,category,metric,group,value,n,ci_low,ci_high,unit,evidence_type,source,note,data_status
+OBS-001,status,perceptual_reviewer_items_reviewed,ALL,0,0,,,items,OBSERVED,manual_audit_findings,pending - human review not yet done,NO_REVIEWS

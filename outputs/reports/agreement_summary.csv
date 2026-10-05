@@ -1,0 +1,9 @@
+metric,variant,n_pairs,n_pairs_with_uncertain,percent_agreement,pa_ci_low,pa_ci_high,kappa,kappa_ci_low,kappa_ci_high,status,note,data_status
+overlap_present,full,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
+overlap_present,excl_uncertain,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
+audible_speaker_count,full,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
+audible_speaker_count,excl_uncertain,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
+annotation_result,full,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
+annotation_result,excl_uncertain,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
+annotation_result,collapsed_correct_vs_error,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
+annotation_result,collapsed_with_uncertain,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS

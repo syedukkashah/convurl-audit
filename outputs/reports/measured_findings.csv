@@ -1,0 +1,122 @@
+finding_id,category,metric,value,unit,scope,source,evidence_type,note
+MEAS-001,inventory,num_recordings,38,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-002,inventory,num_recordings_politics,20,recordings,politics,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-003,inventory,num_recordings_scholar,18,recordings,scholar,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-004,inventory,num_recordings_train,31,recordings,train,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-005,inventory,num_recordings_dev,3,recordings,dev,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-006,inventory,num_recordings_test,4,recordings,test,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-007,inventory,num_recordings_without_split,0,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-008,inventory,total_audio_hours,24.26,h,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-009,inventory,total_audio_sec,87329.67,s,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-010,inventory,total_audio_hours_politics,11.97,h,politics,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-011,inventory,total_audio_hours_scholar,12.29,h,scholar,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-012,inventory,recording_duration_min_minutes,27.9,min,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-013,inventory,recording_duration_median_minutes,38.58,min,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-014,inventory,recording_duration_max_minutes,74.96,min,corpus,recordings (audio_qc/recordings_base),MEASURED,longest: scholar(16)
+MEAS-015,audio,sample_rates_hz,8000,Hz,corpus,recordings (audio_qc/recordings_base),MEASURED,8 kHz = telephone bandwidth (speech above 4 kHz is absent)
+MEAS-016,audio,num_mono_recordings,38,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-017,audio,codecs,pcm_s16le,,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-018,audio,num_zip_crc32_match,38,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,WAV matches wav.zip member by size and CRC32
+MEAS-019,audio,num_header_frames_match,38,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-020,provenance,num_transcripts,0,files,corpus,recordings (audio_qc/recordings_base),MEASURED,"no transcripts, README, licence or speaker metadata ship with the release"
+MEAS-021,audio,audio_qc_status_PASS,38,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-022,audio,audio_qc_status_WARN,0,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-023,audio,audio_qc_status_FAIL,0,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-024,audio,audio_qc_status_NOT_RUN,0,recordings,corpus,recordings (audio_qc/recordings_base),MEASURED,
+MEAS-025,audio,audio_qc_flag_DIGITAL_SILENCE,2,flags,corpus,audio_qc_flags,MEASURED,
+MEAS-026,audio,audio_qc_flag_EMPTY_METADATA_DIR,1,flags,corpus,audio_qc_flags,MEASURED,
+MEAS-027,audio,audio_qc_flag_TELEPHONE_BANDWIDTH_8K,38,flags,corpus,audio_qc_flags,MEASURED,
+MEAS-028,annotations,num_segments,9573,segments,corpus,segments,MEASURED,
+MEAS-029,annotations,num_structurally_invalid_segments,0,segments,corpus,segments,MEASURED,
+MEAS-030,annotations,segment_duration_min_sec,0.03,s,corpus,segments,MEASURED,
+MEAS-031,annotations,segment_duration_median_sec,2.87,s,corpus,segments,MEASURED,
+MEAS-032,annotations,segment_duration_max_sec,310.85,s,corpus,segments,MEASURED,
+MEAS-033,annotations,num_segments_lt_0.25s,15,segments,corpus,segments,MEASURED,
+MEAS-034,annotations,num_segments_le_0_or_negative,0,segments,corpus,segments,MEASURED,
+MEAS-035,annotations,identical_interval_groups_2spk,2173,groups,corpus,segments,MEASURED,"cross-speaker overlap encoded as identical (start,dur) rows per speaker"
+MEAS-036,annotations,identical_interval_groups_3spk,105,groups,corpus,segments,MEASURED,
+MEAS-037,annotations,identical_interval_groups_4plus,0,groups,corpus,segments,MEASURED,
+MEAS-038,annotations,partial_cross_speaker_overlaps,0,segment pairs,corpus,annotation_flags,MEASURED,0 = every cross-speaker overlap is an identical duplicated interval; staggered onsets not represented
+MEAS-039,annotation_flags,flag_OUT_OF_BOUNDS,1,flags,corpus,annotation_flags,MEASURED,LOW:1
+MEAS-040,annotation_flags,flag_RTTM_BEYOND_UEM,33,flags,corpus,annotation_flags,MEASURED,"LOW:18, MEDIUM:15"
+MEAS-041,annotation_flags,flag_UEM_SHORTER_THAN_AUDIO,18,flags,corpus,annotation_flags,MEASURED,LOW:18
+MEAS-042,annotation_flags,flag_UNANNOTATED_TAIL,2,flags,corpus,annotation_flags,MEASURED,MEDIUM:2
+MEAS-043,annotation_flags,flag_LONG_INTERNAL_GAP,9,flags,corpus,annotation_flags,MEASURED,LOW:9
+MEAS-044,annotation_flags,flag_SHORT_SEGMENT,15,flags,corpus,annotation_flags,MEASURED,LOW:15
+MEAS-045,annotation_flags,flag_IDENTICAL_INTERVAL_OVERLAP_CONVENTION,38,flags,corpus,annotation_flags,MEASURED,INFO:38
+MEAS-046,annotations,recordings_rttm_beyond_uem,33,recordings,corpus,annotation_recording_summary,MEASURED,
+MEAS-047,annotations,rttm_beyond_uem_range_sec_politics,0.09-0.98,s,politics,annotation_recording_summary,MEASURED,
+MEAS-048,annotations,rttm_beyond_uem_range_sec_scholar,0.82-23.56,s,scholar,annotation_recording_summary,MEASURED,
+MEAS-049,annotations,uem_end_before_wav_end_range_sec_politics,0.05-0.92,s,politics,annotation_recording_summary + recordings,MEASURED,
+MEAS-050,annotations,uem_end_before_wav_end_range_sec_scholar,1.79-23.67,s,scholar,annotation_recording_summary + recordings,MEASURED,
+MEAS-051,annotations,uem_start_nonzero,0,recordings,corpus,uem,MEASURED,
+MEAS-052,annotations,unannotated_tail_sec[scholar(4)],370.14,s,scholar(4),annotation_recording_summary,MEASURED,
+MEAS-053,annotations,unannotated_tail_sec[scholar(18)],76.96,s,scholar(18),annotation_recording_summary,MEASURED,
+MEAS-054,annotations,largest_internal_gap_sec[scholar(17)],37.79,s,scholar(17),annotation_recording_summary,MEASURED,
+MEAS-055,annotations,largest_internal_gap_sec[politics(6)],25.81,s,politics(6),annotation_recording_summary,MEASURED,
+MEAS-056,speakers,num_speaker_occurrences,246,speaker-recording pairs,corpus,speaker_occurrences,MEASURED,speaker labels are local per recording; cross-recording identity unknown
+MEAS-057,speakers,speakers_per_recording_min,4,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-058,speakers,speakers_per_recording_median,5.5,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-059,speakers,speakers_per_recording_max,16,speakers,corpus,speaker_occurrences,MEASURED,max in scholar(2)
+MEAS-060,speakers,sum_per_speaker_speech_sec,91384.92,s,corpus,speaker_occurrences,MEASURED,exceeds speech union because overlapped time counts once per speaker
+MEAS-061,speakers,speakers_exposure_mostly_clean_lt5pct,91,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-062,speakers,speakers_exposure_moderate_5_20pct,111,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-063,speakers,speakers_exposure_heavy_gt20pct,44,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-064,speakers,speakers_exposure_no_overlap,52,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-065,speakers,speakers_clean_speech_ge_60s,195,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-066,speakers,speakers_clean_speech_ge_300s,129,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-067,speakers,speakers_clean_speech_ge_600s,20,speakers,corpus,speaker_occurrences,MEASURED,
+MEAS-068,speakers,speaker_total_speech_min_sec,1.83,s,corpus,speaker_occurrences,MEASURED,
+MEAS-069,speakers,speaker_total_speech_median_sec,371.9,s,corpus,speaker_occurrences,MEASURED,
+MEAS-070,speakers,speaker_total_speech_max_sec,1744.58,s,corpus,speaker_occurrences,MEASURED,
+MEAS-071,speakers,dominant_speaker_share_median,0.2995,share,corpus,speaker_occurrences,MEASURED,
+MEAS-072,speakers,dominant_speaker_share_max,0.5653,share,corpus,speaker_occurrences,MEASURED,
+MEAS-073,speakers,recordings_speaker_1_not_dominant,20,recordings,corpus,speaker_occurrences,MEASURED,speaker_1 is not reliably the dominant speaker
+MEAS-074,speakers,max_to_min_speaker_speech_ratio_median,7.21,ratio,corpus,speaker_occurrences,MEASURED,within-recording speaker imbalance
+MEAS-075,turns,num_turns_merge_gap_0s,8479,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments
+MEAS-076,turns,median_turn_sec_merge_gap_0s,3.35,s,corpus,turn_sensitivity,MEASURED,
+MEAS-077,turns,short_turns_lt1s_merge_gap_0s,1059,turns,corpus,turn_sensitivity,MEASURED,
+MEAS-078,turns,num_turns_merge_gap_0.1s,6237,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments
+MEAS-079,turns,median_turn_sec_merge_gap_0.1s,4.95,s,corpus,turn_sensitivity,MEASURED,
+MEAS-080,turns,short_turns_lt1s_merge_gap_0.1s,741,turns,corpus,turn_sensitivity,MEASURED,
+MEAS-081,turns,num_turns_merge_gap_0.25s,5634,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments
+MEAS-082,turns,median_turn_sec_merge_gap_0.25s,5.56,s,corpus,turn_sensitivity,MEASURED,
+MEAS-083,turns,short_turns_lt1s_merge_gap_0.25s,708,turns,corpus,turn_sensitivity,MEASURED,
+MEAS-084,turns,num_turns_merge_gap_0.5s,5314,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments
+MEAS-085,turns,median_turn_sec_merge_gap_0.5s,5.8,s,corpus,turn_sensitivity,MEASURED,
+MEAS-086,turns,short_turns_lt1s_merge_gap_0.5s,679,turns,corpus,turn_sensitivity,MEASURED,
+MEAS-087,turns,turn_count_drop_gap0_to_max_gap_pct,37.3,%,corpus,turn_sensitivity,MEASURED,turn statistics depend strongly on the merge gap (key finding)
+MEAS-088,overlap,speech_union_sec_FULL,84604.57,s,FULL,overlap_recording_summary,MEASURED,
+MEAS-089,overlap,overlap_sec_FULL,6358.35,s,FULL,overlap_recording_summary,MEASURED,
+MEAS-090,overlap,overlap_pct_of_speech_FULL,7.52,%,FULL,overlap_recording_summary,MEASURED,
+MEAS-091,overlap,overlap_pct_of_recording_FULL,7.28,%,FULL,overlap_recording_summary,MEASURED,
+MEAS-092,overlap,overlap_2spk_sec_FULL,5936.35,s,FULL,overlap_recording_summary,MEASURED,
+MEAS-093,overlap,overlap_3spk_sec_FULL,422.0,s,FULL,overlap_recording_summary,MEASURED,
+MEAS-094,overlap,overlap_4plus_sec_FULL,0.0,s,FULL,overlap_recording_summary,MEASURED,
+MEAS-095,overlap,num_overlap_events_FULL,2234,events,FULL,overlap_recording_summary,MEASURED,
+MEAS-096,overlap,speech_union_sec_UEM,84364.96,s,UEM,overlap_recording_summary,MEASURED,
+MEAS-097,overlap,overlap_sec_UEM,6358.35,s,UEM,overlap_recording_summary,MEASURED,
+MEAS-098,overlap,overlap_pct_of_speech_UEM,7.54,%,UEM,overlap_recording_summary,MEASURED,
+MEAS-099,overlap,overlap_pct_of_recording_UEM,7.3,%,UEM,overlap_recording_summary,MEASURED,
+MEAS-100,overlap,overlap_2spk_sec_UEM,5936.35,s,UEM,overlap_recording_summary,MEASURED,
+MEAS-101,overlap,overlap_3spk_sec_UEM,422.0,s,UEM,overlap_recording_summary,MEASURED,
+MEAS-102,overlap,overlap_4plus_sec_UEM,0.0,s,UEM,overlap_recording_summary,MEASURED,
+MEAS-103,overlap,num_overlap_events_UEM,2234,events,UEM,overlap_recording_summary,MEASURED,
+MEAS-104,overlap,max_simultaneous_speakers,3,speakers,FULL,overlap_events,MEASURED,
+MEAS-105,overlap,overlap_event_mean_sec,2.85,s,FULL,overlap_events,MEASURED,
+MEAS-106,overlap,overlap_event_median_sec,2.15,s,FULL,overlap_events,MEASURED,
+MEAS-107,overlap,overlap_event_max_sec,26.73,s,FULL,overlap_events,MEASURED,
+MEAS-108,overlap,overlap_events_bin_<0.25,0,events,FULL,overlap_events,MEASURED,
+MEAS-109,overlap,overlap_events_bin_0.25-0.50,17,events,FULL,overlap_events,MEASURED,
+MEAS-110,overlap,overlap_events_bin_0.50-1.00,216,events,FULL,overlap_events,MEASURED,
+MEAS-111,overlap,overlap_events_bin_1.00-2.00,775,events,FULL,overlap_events,MEASURED,
+MEAS-112,overlap,overlap_events_bin_2.00-5.00,953,events,FULL,overlap_events,MEASURED,
+MEAS-113,overlap,overlap_events_bin_>=5.00,273,events,FULL,overlap_events,MEASURED,
+MEAS-114,overlap,overlap_events_2spk_max,2131,events,FULL,overlap_events,MEASURED,events whose maximum active speaker count is k
+MEAS-115,overlap,overlap_events_3spk_max,103,events,FULL,overlap_events,MEASURED,events whose maximum active speaker count is k
+MEAS-116,overlap,per_recording_overlap_pct_min,0.42,%,scholar(11),overlap_recording_summary,MEASURED,
+MEAS-117,overlap,per_recording_overlap_pct_max,19.17,%,scholar(1),overlap_recording_summary,MEASURED,
+MEAS-118,overlap,per_recording_overlap_pct_median,6.83,%,FULL,overlap_recording_summary,MEASURED,
+MEAS-119,overlap,speaker_pairs_with_overlap,247,pairs,FULL,pairwise_overlap,MEASURED,of 780 possible within-recording speaker pairs
+MEAS-120,overlap,top_pair_overlap_sec,212.92,s,scholar(1),pairwise_overlap,MEASURED,speaker_3 <-> speaker_4
+MEAS-121,overlap,top_pair_share_of_recording_pair_overlap_median,0.3872,share,FULL,pairwise_overlap,MEASURED,how concentrated overlap is in one speaker pair per recording
