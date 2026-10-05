@@ -1,0 +1,197 @@
+{
+ "files": {
+  "CONVURL/CONVURL/convurl.dev.lst": {
+   "sha256": "27f023b9e7d6b6f16321caacb816ec8ab9885c3388cbe47d09531a3648d83838",
+   "size": 39
+  },
+  "CONVURL/CONVURL/convurl.dev.rttm": {
+   "sha256": "db23a6db9d93b7f354ab771f40e74574f36a54a5c97f426196622fe132ced299",
+   "size": 82267
+  },
+  "CONVURL/CONVURL/convurl.dev.uem": {
+   "sha256": "3b3c1b66e5422a05e7a8268787c1cf60e6d76b12262dcfa051ed3ab7a5998623",
+   "size": 75
+  },
+  "CONVURL/CONVURL/convurl.test.lst": {
+   "sha256": "19f86b565edf7f11930d4510f268ca03f9fef5a5c82cb2e82fafd508aaf3bda2",
+   "size": 52
+  },
+  "CONVURL/CONVURL/convurl.test.rttm": {
+   "sha256": "4904c5f55013b14b6f93b9e03f9bf6ed4263d7478168069ab67356624a692993",
+   "size": 37046
+  },
+  "CONVURL/CONVURL/convurl.test.uem": {
+   "sha256": "4d5581b49798182f7c236b688b9c4e89885c13c6609df32ad3d18ea128530dad",
+   "size": 101
+  },
+  "CONVURL/CONVURL/convurl.train.lst": {
+   "sha256": "7c4cfadfa784c80debc6585a15e545cd5a8a838f0fd8c9566e0ed33346a73d0b",
+   "size": 399
+  },
+  "CONVURL/CONVURL/convurl.train.rttm": {
+   "sha256": "6659462b281ac336f60f24c2d7f3ce24addcf23c46bce2f73eee38ace4bce711",
+   "size": 510583
+  },
+  "CONVURL/CONVURL/convurl.train.uem": {
+   "sha256": "28bf845eeb59bc68629b522823f20a3db01561b255f2ef5efafc6764b75292f2",
+   "size": 801
+  },
+  "CONVURL/CONVURL/wav.zip": {
+   "sha256": "571333628684a2b34f98346ef1375236979ce41a5806185ed49e8a953d2e6d4e",
+   "size": 1204377893
+  },
+  "CONVURL/CONVURL/wav/wav/politics(1).wav": {
+   "sha256": "818e9da1e265ab488714a76d323e9089cd8517b410b1f67ccb099cd1feee92bb",
+   "size": 42718072
+  },
+  "CONVURL/CONVURL/wav/wav/politics(10).wav": {
+   "sha256": "b407c1685d28145fa67e9e834649b3c41075f6b3b2ad70713a1786d77fe71d88",
+   "size": 28264486
+  },
+  "CONVURL/CONVURL/wav/wav/politics(11).wav": {
+   "sha256": "4fe678b68d48eeffca4232e0d9da0ccfd95ff2f1155867d41b2082c197b50ce8",
+   "size": 28422754
+  },
+  "CONVURL/CONVURL/wav/wav/politics(12).wav": {
+   "sha256": "8da6b094a5cf4edbdf5cca4017ad336aa48e52fdb1176b2f5c8e82c119e6deda",
+   "size": 30085302
+  },
+  "CONVURL/CONVURL/wav/wav/politics(13).wav": {
+   "sha256": "782f664dca142521bc7e00777a0d75a4d53475f5eeb43bb3a2bf44247360a509",
+   "size": 32028348
+  },
+  "CONVURL/CONVURL/wav/wav/politics(14).wav": {
+   "sha256": "090eb8d58b4659e2240646d74e0e6b54f65df28ce11e4878ac3498f04baa3bc7",
+   "size": 38874334
+  },
+  "CONVURL/CONVURL/wav/wav/politics(15).wav": {
+   "sha256": "46356611a98213f4e4d928961cdb88bfc5bb8a8eb1405877ec28f24e1b559c0c",
+   "size": 40341834
+  },
+  "CONVURL/CONVURL/wav/wav/politics(16).wav": {
+   "sha256": "b35fd5ec8172264eb71c82295575dffb8f1e6e37c942c40a6414aa3fc10c846b",
+   "size": 39184924
+  },
+  "CONVURL/CONVURL/wav/wav/politics(17).wav": {
+   "sha256": "8ef26cf755c6bed084504fbad5ceb0bdba74287b502be1be4de23aee36293acf",
+   "size": 41192986
+  },
+  "CONVURL/CONVURL/wav/wav/politics(18).wav": {
+   "sha256": "1373c99748be0afa38c5507fe3106de1f69d12f633c26bc09afceca17f5ead41",
+   "size": 41441904
+  },
+  "CONVURL/CONVURL/wav/wav/politics(19).wav": {
+   "sha256": "ed88f3dd5bebcf4b2a403c45f6afdfadf7a6cdcacb56d1533c4be8416d527554",
+   "size": 37643862
+  },
+  "CONVURL/CONVURL/wav/wav/politics(2).wav": {
+   "sha256": "0b5a77b5ff4d6f8ceced6421c2b14b0d3ef279c7a2e175d5ed49a75acd48191c",
+   "size": 44133190
+  },
+  "CONVURL/CONVURL/wav/wav/politics(20).wav": {
+   "sha256": "731182bf4eef849d2203b23b79d46da9efa2d309f96c23b8ff5702139c4069cf",
+   "size": 29639108
+  },
+  "CONVURL/CONVURL/wav/wav/politics(3).wav": {
+   "sha256": "685a016c1f3dd6f149b27b4a71466a155467100d57fb55b4b310867ddd45ec33",
+   "size": 30468710
+  },
+  "CONVURL/CONVURL/wav/wav/politics(4).wav": {
+   "sha256": "ddb8d25b100e329138e2e34e50d378ab2f3be62be151b4d06b43c6f460e05a78",
+   "size": 31497818
+  },
+  "CONVURL/CONVURL/wav/wav/politics(5).wav": {
+   "sha256": "5dff994ede875c61eaaf729dcc37b64196a85ebb2b2e9c9ea3add913823d0dc5",
+   "size": 32742036
+  },
+  "CONVURL/CONVURL/wav/wav/politics(6).wav": {
+   "sha256": "0ce0520b3ea699059fcb41bdb6b5217edb5d77879896c1f5a084fcdb30e61855",
+   "size": 26782124
+  },
+  "CONVURL/CONVURL/wav/wav/politics(7).wav": {
+   "sha256": "16b664686fefa32b5911143b43d3e37e73825352d033186672f0ae48db5bdffe",
+   "size": 28096932
+  },
+  "CONVURL/CONVURL/wav/wav/politics(8).wav": {
+   "sha256": "44eddb443b8b31d5f8a826c3f2a65ff714b580b4ea7aba6c14fe8f4ce61a9b30",
+   "size": 34334740
+  },
+  "CONVURL/CONVURL/wav/wav/politics(9).wav": {
+   "sha256": "4e92a637e3540a98775e58a0cf24b54616150dc05b581f56963d853026f9e69b",
+   "size": 31495218
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(1).wav": {
+   "sha256": "dc5dccd2f6dd99da812a357683c85a38a87e0e4503562cfece3ae4ccb78331a9",
+   "size": 38875076
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(10).wav": {
+   "sha256": "ff336cbf89dbb5e0f937bbae6fda61f0a05bef5ebfb9156c3872b7a46df059f2",
+   "size": 38310368
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(11).wav": {
+   "sha256": "9e2244d76f12dab08bae27ad472904249473458a152ed878ea46d6d7692ad024",
+   "size": 36940948
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(12).wav": {
+   "sha256": "254a2333b6fef732d965781b7e04da6aa9a5d42ac4e431696889a0a59b82660a",
+   "size": 37151598
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(13).wav": {
+   "sha256": "1953d1ce2797016daa6a3c9369f9f5e61e7bcaf3d7db9d463120ecd14248f561",
+   "size": 37005592
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(14).wav": {
+   "sha256": "860ca25b22bffbdff047114de844efb5c988582ce8f75d7a9581fe1ace581206",
+   "size": 32372004
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(15).wav": {
+   "sha256": "025896b81959dce82c7b73e38dbda99471d7f96d29622fdc54efbb2666f505b0",
+   "size": 37077666
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(16).wav": {
+   "sha256": "7535eaeefab53463e27326ec82cc87071396797c85d5e5dcbb34014a21a5e919",
+   "size": 71965928
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(17).wav": {
+   "sha256": "624f5926957defa0aa2ee33209b379fb54b8a1e0d0f01bc8d4728265ec6042f3",
+   "size": 40679174
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(18).wav": {
+   "sha256": "56ce1391bd04a213fabbaf254e3b1f56a5d273ae435761ebc46a52ac8218c2db",
+   "size": 40220720
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(2).wav": {
+   "sha256": "5b2715e6d5d8a9f092b6e9630e1cc29cff63985434766fa22fe684e90f55cd6a",
+   "size": 37873832
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(3).wav": {
+   "sha256": "6bd2102ae39c6f38650d1dedcf9a51fe0d81bbb3da429b5b9d54cc118c2a5d09",
+   "size": 37102186
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(4).wav": {
+   "sha256": "ff2207095fd04eec88309d60aaf28a044ff91eb28928f3896a9d4904015f7930",
+   "size": 41786302
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(5).wav": {
+   "sha256": "8ece29d1e87789865a13a4c7bc52444711f0b18af78d7daa445d6e733c73441c",
+   "size": 36022552
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(6).wav": {
+   "sha256": "2a2e451c6964f7daf553339939f59df8a0a430e6f7548c08a110cf446f2a834b",
+   "size": 36386934
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(7).wav": {
+   "sha256": "d15626016de6b854303d07d1c22dff31a88f6f96e7b9f4b802c0464a6a438152",
+   "size": 36547138
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(8).wav": {
+   "sha256": "59f233ce0997972b7c2b039b477c55c698490bb2862f1704dae14c91505c388a",
+   "size": 34272324
+  },
+  "CONVURL/CONVURL/wav/wav/scholar(9).wav": {
+   "sha256": "6c4b0fb1c664adcf50292066cfdd13e7cc44adb0e793b8e62105fed006b63cb5",
+   "size": 37299092
+  }
+ },
+ "root": "Conversations in the wild"
+}
