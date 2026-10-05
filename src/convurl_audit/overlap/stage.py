@@ -64,7 +64,7 @@ def run(cfg: AuditConfig, recording_ids: Iterable[str] | None = None) -> dict[st
     segments = io.read_table(inp["segments"])
     uem: dict[str, tuple[int, int]] = {}
     if inp["uem"].exists():
-        u = io.read_table(inp["uem"])
+        u = io.read_table(inp["uem"], S.UEM)
         for rid, s, e in zip(u["recording_id"], u["uem_start_cs"], u["uem_end_cs"]):
             if pd.notna(s) and pd.notna(e):
                 uem[str(rid)] = (int(s), int(e))

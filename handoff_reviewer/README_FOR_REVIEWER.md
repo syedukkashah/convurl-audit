@@ -4,6 +4,16 @@ You will listen to short clips (usually under 20 seconds) and answer a few multi
 questions about each one. You never need to open the original recordings, look up
 timestamps or edit any spreadsheet. Everything is prepared for you.
 
+## Quick start
+
+1. Double-click `review_app\run_review.bat`.
+2. In the sidebar choose **Perceptual Reviewer**, then a queue.
+3. Listen, answer about the **orange TARGET** part, save. The next clip loads by itself.
+4. Stop whenever you like; progress is saved after every clip.
+5. When all queues are done, zip the `review_data` folder and send it to the Audit Engineer.
+
+The rest of this page explains each step and every answer.
+
 ## Starting
 
 1. One-time setup: install Python, then in a terminal run `python -m pip install streamlit pandas`.
