@@ -1,0 +1,25 @@
+# Audio and large archives — kept on disk, not tracked in git
+*.wav
+*.zip
+*.flac
+*.mp3
+*.m4a
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Misc local
+*.log
+.env
