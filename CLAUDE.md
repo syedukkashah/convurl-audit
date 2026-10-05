@@ -26,12 +26,13 @@ These were measured directly from the files and override any conflicting assumpt
 - **Recordings:** 38 (20 `politics(N)`, 18 `scholar(N)`); IDs contain parentheses, so sanitize for filenames (`politics(17)` → `politics-17`). Splits: train 31, dev 3 (politics(17), politics(18), scholar(16)), test 4 (politics(19), politics(20), scholar(17), scholar(18)). ID sets match across lst/uem/rttm/wav; no recording is in two splits.
 - **Audio:** all 8 kHz, mono, 16-bit PCM (telephone bandwidth); 24.26 h total; scholar(16) ≈ 75 min, others 28–46 min. All 38 WAVs match `wav.zip` by size and CRC32. No ffmpeg is installed; use stdlib `wave` + `soundfile`.
 - **Missing metadata:** no README, licence, transcripts or speaker metadata ship with the data (`transcript_path` is always null). `Speaker Profiles/` is empty. The top-level `CONVURL.zip` that originally sat beside the data is gone — a provenance gap.
-- **File formats:** RTTM is standard 10-field with CRLF. `.lst`/`.uem` lack trailing newlines and mix CRLF/LF — parse by whitespace tokens. All timestamps have exactly 2 decimals → use integer centiseconds internally.
-- **RTTM:** 9,573 segments; speaker labels are local per recording (`speaker_1..N`, contiguous, 4–16 speakers; scholar(2) has 16). `speaker_1` is not reliably the dominant speaker. Durations: min 0.03 s, median 2.87 s, max 310.85 s; 15 segments < 0.25 s. No zero/negative durations, duplicate rows, or same-speaker self-overlap.
-- **Overlap convention (critical):** 100% of cross-speaker overlap is encoded as identical (start, dur) intervals duplicated per speaker — 2,173 pairs + 105 triplets, zero partial overlaps. A speaker's continuous turn is therefore split at every overlap boundary (merge into turns before turn statistics), and staggered overlap onset/offset is not represented.
-- **Overlap totals:** speech union 84,604.57 s; overlap (≥2 active) 6,358.35 s = 7.52% of speech; 3-speaker 422.00 s; never more than 3 simultaneous speakers. Per-recording overlap ratio ranges 0.42% (scholar(11)) to 19.17% (scholar(1)).
+- **File formats:** RTTM is standard 10-field with CRLF. `.lst`/`.uem` lack trailing newlines and mix CRLF/LF — parse by whitespace tokens. All RTTM timestamps have exactly 2 decimals (UEM values have 0–1 decimals, e.g. `2574`, `4474.2`) → use integer centiseconds internally.
+- **RTTM:** 9,573 segments; speaker labels are local per recording (`speaker_1..N`, contiguous, 4–16 speakers; scholar(2) has 16). `speaker_1` is not reliably the dominant speaker. Durations: min 0.03 s, median 2.87 s, max 310.85 s; 15 segments < 0.25 s. No zero/negative durations, duplicate rows, or same-speaker self-overlap. 9 segments are exactly 0.25 s, so the short-segment threshold is strict (`< 0.25`). One segment, politics(1) (`convurl.train.rttm` line 226), ends at 2669.98 s, 0.103 s past the WAV end (2669.877 s); it is flagged OUT_OF_BOUNDS (LOW) and stays valid within the 0.5 s tolerance.
+- **Overlap convention (critical):** 100% of cross-speaker overlap is encoded as identical (start, dur) intervals duplicated per speaker — 2,173 pairs + 105 triplets, zero partial overlaps. A speaker's continuous turn is therefore split at every overlap boundary (merge into turns before turn statistics), and staggered overlap onset/offset is not represented. Adjacent duplicated blocks merge, so there are **2,234 contiguous overlap events** (2,131 peaking at 2 speakers, 103 at 3), not 2,278.
+- **Overlap totals:** speech union 84,604.57 s; overlap (≥2 active) 6,358.35 s = 7.52% of speech; 3-speaker 422.00 s; never more than 3 simultaneous speakers. No overlap lies outside the UEM (overlap is identical in FULL and UEM scope; UEM speech union 84,364.96 s). Duration bins are half-open `[lo, hi)`; 64 events end exactly on a bin edge, so the convention matters. Event counts per bin: <0.25 s 0, 0.25–0.5 s 17, 0.5–1 s 216, 1–2 s 775, 2–5 s 953, ≥5 s 273. Per-recording overlap ratio ranges 0.42% (scholar(11)) to 19.17% (scholar(1)).
 - **UEM:** all start at 0.0. Politics UEM ≈ floor(wav duration); scholar UEM ends 1–23 s before the WAV. RTTM extends past the UEM end in 33/38 recordings (politics ≤ 1 s, scholar 8–24 s).
 - **Unannotated audio:** scholar(4) has a 370.1 s unannotated tail, scholar(18) 77.0 s. Largest internal gaps: scholar(17) 37.8 s, politics(6) 25.8 s.
+- **Digital silence:** scholar(17) has 38.4 s of exact zeros at 762.16–800.57 s (coincides with its 37.8 s annotation gap, so likely a real dropout); scholar(18) has 27.2 s of zeros at 2436.98–2464.21 s inside its tail. No file clips (max peak −0.05 dBFS).
 
 ---
 
@@ -534,7 +535,7 @@ Duration bins should include at least:
 0.50–1.00 sec
 1.00–2.00 sec
 2.00–5.00 sec
-> 5.00 sec
+≥ 5.00 sec
 ```
 
 For each speaker calculate:
