@@ -17,9 +17,24 @@ __pycache__/
 venv/
 env/
 
+*.egg-info/
+.pytest_cache/
+
+# Pipeline outputs that are regenerable (review JSONL results ARE tracked)
+data/01_intermediate/
+data/02_derived/
+outputs/_runs/
+handoff_reviewer/clips/
+tests/fixtures/generated/
+configs/local.yaml
+
 # Jupyter
 .ipynb_checkpoints/
 
 # Misc local
 *.log
 .env
+
+# Synthetic fixture corpus is tiny and committed (overrides *.wav / *.zip above)
+!/tests/fixtures/fixture data/CONVURL/wav.zip
+!/tests/fixtures/fixture data/CONVURL/wav/wav/*.wav

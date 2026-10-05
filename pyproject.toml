@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "convurl-audit"
+version = "0.1.0"
+description = "Reproducible audit of the CONVURL Urdu conversational speech dataset"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas==2.2.2",
+    "numpy==1.26.4",
+    "pyarrow==15.0.2",
+    "scipy==1.17.1",
+    "matplotlib==3.11.2",
+    "PyYAML==6.0.3",
+    "soundfile==0.14.0",
+    "streamlit==1.65.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real_data: needs the original CONVURL release on disk (skipped if absent)"]

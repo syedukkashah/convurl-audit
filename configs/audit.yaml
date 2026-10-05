@@ -1,0 +1,82 @@
+# CONVURL audit configuration. Paths are relative to the repo root.
+# Override data_root locally via configs/local.yaml or the CONVURL_DATA_ROOT env var.
+
+data_root: "Conversations in the wild/CONVURL/CONVURL"
+audio_subdir: "wav/wav"
+wav_zip: "wav.zip"
+wav_zip_member: "wav/{recording_id}.wav"
+metadata_dirs: ["../../Speaker Profiles"]
+splits: [train, dev, test]
+file_pattern:
+  lst: "convurl.{split}.lst"
+  rttm: "convurl.{split}.rttm"
+  uem: "convurl.{split}.uem"
+
+output_root: "."
+run_name: "main"
+
+subsets:
+  slice: ["politics(17)", "scholar(1)", "scholar(4)"]
+
+audio_qc:
+  duration_tol_sec: 0.001
+  clip_abs: 32767
+  clip_frac_flag: 0.001
+  low_rms_dbfs: -40.0
+  dc_offset_flag: 0.01
+  digital_silence_min_sec: 1.0
+  chunk_frames: 1048576
+
+annotations:
+  short_segment_sec: 0.25
+  long_gap_sec: 20.0
+  unannotated_tail_sec: 30.0
+  uem_tol_sec: 1.0
+  out_of_bounds_tol_sec: 0.5     # segments ending <= duration + tol stay valid (flagged LOW)
+
+turns:
+  merge_gap_sec: 0.0
+  sensitivity_gaps_sec: [0.0, 0.1, 0.25, 0.5]
+  short_turn_sec: 1.0
+  long_turn_sec: 30.0
+
+overlap:
+  # half-open bins [lo, hi) in seconds; labels in common/schemas.py DURATION_BIN_LABELS
+  bin_edges_sec: [0.0, 0.25, 0.5, 1.0, 2.0, 5.0, .inf]
+
+sampling:
+  seed: 20261005
+  intro_skip_sec: 60.0
+  quick_scan:
+    clips_per_recording: 3
+    clip_sec: 15.0
+    min_speech_fraction: 0.8
+  overlap_validation:
+    per_cell_2spk: 8
+    per_cell_3spk: 5
+    controls_speaker_change: 6
+    controls_clean: 6
+    max_target_sec: 6.0
+    context_sec: 1.5
+  deep_audit:
+    random_speech_control: 30
+    random_nonspeech_control: 5
+    overlap_2spk: 12
+    overlap_3spk: 8
+    speaker_change_no_overlap: 12
+    short_turn: 8
+    long_turn: 8
+    structural_flag: 9
+    gap_or_tail: 8
+    max_target_sec: 8.0
+    context_sec: 2.0
+  double_review:
+    from_deep: 30
+    from_deep_controls: 10
+    from_overlap: 15
+    from_overlap_controls: 3
+  speaker_change_max_gap_sec: 0.2
+
+review:
+  reviewers: [perceptual_reviewer, audit_engineer]
+  display_label: "STANDARD_AUDIT_SAMPLE"

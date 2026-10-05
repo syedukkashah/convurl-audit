@@ -1,0 +1,4 @@
+# Fixture annotation files deliberately use CRLF / mixed line endings and no trailing newline.
+# Never let git normalise them (or the binary audio).
+tests/fixtures/fixture?data/** -text
+tests/fixtures/sample_tables/** binary
