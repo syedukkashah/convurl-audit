@@ -1,0 +1,116 @@
+{
+  "answer_fields": {
+    "DEEP|BLIND": {
+      "audible_speaker_count": [
+        "0",
+        "1",
+        "2",
+        "3+",
+        "UNCERTAIN"
+      ],
+      "overlap_present": [
+        "YES",
+        "NO",
+        "UNCERTAIN"
+      ]
+    },
+    "DEEP|FINAL": {
+      "annotation_result": [
+        "CORRECT",
+        "MINOR_BOUNDARY_ERROR",
+        "WRONG_SPEAKER",
+        "MISSED_SPEECH",
+        "FALSE_SPEECH",
+        "MISSED_OVERLAP",
+        "FALSE_OVERLAP",
+        "UNCERTAIN"
+      ]
+    },
+    "OVERLAP|SINGLE": {
+      "audible_speaker_count": [
+        "0",
+        "1",
+        "2",
+        "3+",
+        "UNCERTAIN"
+      ],
+      "overlap_present": [
+        "YES",
+        "NO",
+        "UNCERTAIN"
+      ]
+    },
+    "QUICK|SINGLE": {
+      "audio_quality": [
+        "CLEAN",
+        "MODERATE",
+        "DIFFICULT",
+        "UNCERTAIN"
+      ],
+      "background": [
+        "NONE",
+        "MUSIC",
+        "NOISE",
+        "CROWD_OR_APPLAUSE",
+        "MULTIPLE",
+        "UNCERTAIN"
+      ],
+      "language_condition": [
+        "URDU_DOMINANT",
+        "URDU_ENGLISH_MIXED",
+        "ENGLISH_DOMINANT",
+        "OTHER",
+        "UNCERTAIN"
+      ]
+    }
+  },
+  "clip_subdir": {
+    "deep_audit": "deep",
+    "overlap_validation": "overlap",
+    "quick_scan": "quick"
+  },
+  "confidence": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+  ],
+  "display_label": "STANDARD_AUDIT_SAMPLE",
+  "queue_task": {
+    "deep_audit": "DEEP",
+    "overlap_validation": "OVERLAP",
+    "quick_scan": "QUICK"
+  },
+  "queues": [
+    "quick_scan",
+    "deep_audit",
+    "overlap_validation",
+    "double_review"
+  ],
+  "review_record_fields": [
+    "schema_version",
+    "record_id",
+    "review_id",
+    "queue",
+    "reviewer_id",
+    "stage",
+    "answers",
+    "confidence",
+    "notes",
+    "clip_sha256",
+    "queue_sha256",
+    "submitted_at",
+    "elapsed_ms",
+    "supersedes_record_id",
+    "revision_reason"
+  ],
+  "review_stages": [
+    "BLIND",
+    "FINAL",
+    "SINGLE"
+  ],
+  "reviewers": [
+    "perceptual_reviewer",
+    "audit_engineer"
+  ],
+  "schema_version": "schema-v1"
+}
