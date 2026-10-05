@@ -24,8 +24,19 @@ INTER = REPO / "data" / "01_intermediate"
 ALIASES = {"inventory_flags": "audio_qc_flags"}
 
 
+RUNS = REPO / "outputs" / "_runs"
+
+
 def _parquets() -> list[Path]:
-    return sorted(INTER.glob("*/*.parquet")) if INTER.is_dir() else []
+    """Main-run intermediates plus every run folder's (outputs/_runs/<name>/data/01_intermediate)."""
+    out = sorted(INTER.glob("*/*.parquet")) if INTER.is_dir() else []
+    if RUNS.is_dir():
+        out += sorted(RUNS.glob("*/data/01_intermediate/*/*.parquet"))
+    return out
+
+
+def _handoff_csvs() -> list[Path]:
+    return sorted(RUNS.glob("*/handoff_reviewer/queues/*_queue.csv")) if RUNS.is_dir() else []
 
 
 def _table(stage: str, name: str) -> pd.DataFrame:
@@ -85,6 +96,24 @@ def test_schema_validates(path):
     from convurl_audit.common import io
     df = io.read_table(path)  # read_table restores Int64 / list columns, then validates
     S.validate(df, schema)
+
+
+_CSV = _handoff_csvs()
+
+
+@pytest.mark.parametrize("path", _CSV or [None], ids=[p.relative_to(REPO).as_posix() for p in _CSV] or ["none"])
+def test_handoff_queue_csv_validates(path):
+    """Reviewer-facing queue CSVs carry exactly the frozen HANDOFF_QUEUE columns (no strata, CLAUDE.md §14)."""
+    if path is None:
+        pytest.skip("no run folders with handoff queues")
+    schema = S.TABLES.get("handoff_queue")
+    if schema is None:
+        pytest.skip("no HANDOFF_QUEUE schema")
+    df = pd.read_csv(path, dtype={"timeline_file": "string"})
+    df["timeline_file"] = df["timeline_file"].astype(object).where(df["timeline_file"].notna(), None)
+    assert list(df.columns) == list(schema.names)
+    S.validate(df, schema)
+    assert df["review_id"].is_unique
 
 
 @pytest.mark.parametrize("path", _PARQ or [None], ids=[p.relative_to(REPO).as_posix() for p in _PARQ] or ["none"])
