@@ -1,0 +1,46 @@
+{
+  "recording_id": "synth(3)",
+  "safe_id": "synth-3",
+  "split": "test",
+  "domain": "unknown",
+  "audio": {
+    "duration_sec": 10.0,
+    "num_frames": 80000,
+    "sample_rate": 8000,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "zip_crc32_match": true,
+    "header_frames_match": true,
+    "audio_qc_flags": ["TELEPHONE_BANDWIDTH_8K"],
+    "tone_region_sec": [2.0, 4.0],
+    "clip_fraction": 0.0
+  },
+  "uem": null,
+  "segments": {"total": 0, "valid": 0, "invalid_rttm_lines": [], "rows": []},
+  "exact_dup_groups": [],
+  "annotation_flags": {
+    "counts": {"MISSING_RTTM": 1, "MISSING_UEM": 1},
+    "absent": ["UNANNOTATED_TAIL", "LONG_INTERNAL_GAP", "IDENTICAL_INTERVAL_OVERLAP_CONVENTION"],
+    "total": 2,
+    "items": [
+      {"flag_type": "MISSING_RTTM", "severity": "HIGH", "speaker_id": null},
+      {"flag_type": "MISSING_UEM", "severity": "MEDIUM", "speaker_id": null}
+    ]
+  },
+  "annotation_summary": {
+    "num_segments": 0,
+    "num_valid_segments": 0,
+    "speaker_count": 0,
+    "uem_start_sec": null,
+    "uem_end_sec": null,
+    "annotated_start_sec": null,
+    "annotated_end_sec": null,
+    "num_flags": 2
+  },
+  "scopes": {
+    "FULL": {"speech_union_cs": 0, "overlap_cs": 0, "num_overlap_events": 0, "events": [], "pairwise": [], "atoms": []}
+  },
+  "speaker_occurrences": {},
+  "turns_merge_gap_0": [],
+  "notes": "Listed in convurl.test.lst with a WAV and a wav.zip member, but convurl.test.rttm and convurl.test.uem are empty (0-byte) files. Whether inventory additionally raises ID_SET_MISMATCH for this recording is NOT asserted by this fixture."
+}

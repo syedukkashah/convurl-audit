@@ -1,0 +1,151 @@
+{
+  "recording_id": "synth(2)",
+  "safe_id": "synth-2",
+  "split": "dev",
+  "domain": "unknown",
+  "audio": {
+    "duration_sec": 10.0,
+    "num_frames": 80000,
+    "sample_rate": 8000,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "zip_crc32_match": true,
+    "header_frames_match": true,
+    "audio_qc_flags": ["DIGITAL_SILENCE", "TELEPHONE_BANDWIDTH_8K"],
+    "digital_silence_region_sec": [6.4, 7.6],
+    "longest_digital_silence_sec": 1.2,
+    "clip_fraction": 0.0
+  },
+  "uem": {"start_sec": 0.0, "end_sec": 8.9},
+  "segments": {
+    "total": 12,
+    "valid": 7,
+    "invalid_rttm_lines": [7, 8, 9, 10, 12],
+    "rows": [
+      {"rttm_line": 1, "speaker_local_id": "speaker_1", "start_cs": 0, "end_cs": 100, "structurally_valid": true, "inside_uem": true, "exact_dup_group_size": 1},
+      {"rttm_line": 2, "speaker_local_id": "speaker_2", "start_cs": 50, "end_cs": 150, "structurally_valid": true, "inside_uem": true, "exact_dup_group_size": 1},
+      {"rttm_line": 3, "speaker_local_id": "speaker_1", "start_cs": 200, "end_cs": 400, "structurally_valid": true, "inside_uem": true, "exact_dup_group_size": 1},
+      {"rttm_line": 4, "speaker_local_id": "speaker_2", "start_cs": 250, "end_cs": 300, "structurally_valid": true, "inside_uem": true, "exact_dup_group_size": 1},
+      {"rttm_line": 5, "speaker_local_id": "speaker_1", "start_cs": 350, "end_cs": 450, "structurally_valid": true, "inside_uem": true, "exact_dup_group_size": 1},
+      {"rttm_line": 6, "speaker_local_id": "speaker_2", "start_cs": 500, "end_cs": 600, "structurally_valid": true, "inside_uem": true, "exact_dup_group_size": 1},
+      {"rttm_line": 7, "speaker_local_id": "speaker_2", "start_cs": 500, "end_cs": 600, "structurally_valid": false, "inside_uem": true, "exact_dup_group_size": 1},
+      {"rttm_line": 8, "speaker_local_id": "speaker_3", "start_cs": 650, "end_cs": 650, "structurally_valid": false, "inside_uem": true, "exact_dup_group_size": 1},
+      {"rttm_line": 9, "speaker_local_id": "speaker_3", "start_cs": -50, "end_cs": 50, "structurally_valid": false, "inside_uem": false, "exact_dup_group_size": 1},
+      {"rttm_line": 10, "speaker_local_id": "speaker_3", "start_cs": 950, "end_cs": 1080, "structurally_valid": false, "inside_uem": false, "exact_dup_group_size": 1},
+      {"rttm_line": 11, "speaker_local_id": "speaker_1", "start_cs": 850, "end_cs": 940, "structurally_valid": true, "inside_uem": false, "exact_dup_group_size": 1},
+      {"rttm_line": 12, "speaker_local_id": "speaker_2", "start_cs": 700, "end_cs": 751, "structurally_valid": false, "inside_uem": true, "exact_dup_group_size": 1, "note": "raw '7.000' '0.505'; stored lenient-rounded (half-up)"}
+    ]
+  },
+  "exact_dup_groups": [],
+  "annotation_flags": {
+    "counts": {
+      "SAME_SPEAKER_SELF_OVERLAP": 1,
+      "DUPLICATE_ROW": 1,
+      "ZERO_DURATION": 1,
+      "NEGATIVE_START": 1,
+      "OUT_OF_BOUNDS": 1,
+      "TIMESTAMP_PRECISION": 1,
+      "RTTM_BEYOND_UEM": 1,
+      "UEM_SHORTER_THAN_AUDIO": 1,
+      "UNANNOTATED_TAIL": 1,
+      "LONG_INTERNAL_GAP": 1
+    },
+    "absent": ["IDENTICAL_INTERVAL_OVERLAP_CONVENTION", "SHORT_SEGMENT", "MISSING_RTTM", "MISSING_UEM"],
+    "total": 10,
+    "items": [
+      {"flag_type": "SAME_SPEAKER_SELF_OVERLAP", "severity": "MEDIUM", "speaker_id": "speaker_1", "start_sec": 3.5, "end_sec": 4.0},
+      {"flag_type": "DUPLICATE_ROW", "severity": "MEDIUM", "speaker_id": "speaker_2", "rttm_line": 7, "start_sec": 5.0, "end_sec": 6.0},
+      {"flag_type": "ZERO_DURATION", "severity": "HIGH", "speaker_id": "speaker_3", "rttm_line": 8, "start_sec": 6.5, "end_sec": 6.5},
+      {"flag_type": "NEGATIVE_START", "severity": "HIGH", "speaker_id": "speaker_3", "rttm_line": 9, "start_sec": -0.5, "end_sec": 0.5},
+      {"flag_type": "OUT_OF_BOUNDS", "severity": "HIGH", "speaker_id": "speaker_3", "rttm_line": 10, "start_sec": 9.5, "end_sec": 10.8},
+      {"flag_type": "TIMESTAMP_PRECISION", "severity": "MEDIUM", "speaker_id": "speaker_2", "rttm_line": 12},
+      {"flag_type": "RTTM_BEYOND_UEM", "severity": "LOW", "speaker_id": null, "start_sec": 8.9, "end_sec": 9.4},
+      {"flag_type": "UEM_SHORTER_THAN_AUDIO", "severity": "LOW", "speaker_id": null, "start_sec": 8.9, "end_sec": 10.0},
+      {"flag_type": "UNANNOTATED_TAIL", "severity": "MEDIUM", "speaker_id": null, "start_sec": 9.4, "end_sec": 10.0},
+      {"flag_type": "LONG_INTERNAL_GAP", "severity": "LOW", "speaker_id": null, "start_sec": 6.0, "end_sec": 8.5}
+    ]
+  },
+  "annotation_summary": {
+    "num_segments": 12,
+    "num_valid_segments": 7,
+    "speaker_count": 2,
+    "speakers_in_rttm": 3,
+    "uem_start_sec": 0.0,
+    "uem_end_sec": 8.9,
+    "annotated_start_sec": 0.0,
+    "annotated_end_sec": 9.4,
+    "tail_unannotated_sec": 0.6,
+    "largest_internal_gap_sec": 2.5,
+    "rttm_beyond_uem_sec": 0.5,
+    "num_flags": 10
+  },
+  "scopes": {
+    "FULL": {
+      "recording_duration_sec": 10.0,
+      "speech_union_cs": 590,
+      "overlap_cs": 100,
+      "overlap_ratio_speech": 0.1694915254237288,
+      "overlap_ratio_recording": 0.1,
+      "num_overlap_events": 2,
+      "mean_event_sec": 0.5,
+      "median_event_sec": 0.5,
+      "max_event_sec": 0.5,
+      "overlap_2spk_sec": 1.0,
+      "overlap_3spk_sec": 0.0,
+      "overlap_4plus_sec": 0.0,
+      "events_per_bin": {"<0.25": 0, "0.25-0.50": 0, "0.50-1.00": 2, "1.00-2.00": 0, "2.00-5.00": 0, ">=5.00": 0},
+      "sec_per_bin": {"<0.25": 0.0, "0.25-0.50": 0.0, "0.50-1.00": 1.0, "1.00-2.00": 0.0, "2.00-5.00": 0.0, ">=5.00": 0.0},
+      "events": [
+        {"start_cs": 50, "end_cs": 100, "active_speaker_count": 2, "min_active_speaker_count": 2, "num_atoms": 1, "speaker_ids": ["speaker_1", "speaker_2"], "duration_bin": "0.50-1.00"},
+        {"start_cs": 250, "end_cs": 300, "active_speaker_count": 2, "min_active_speaker_count": 2, "num_atoms": 1, "speaker_ids": ["speaker_1", "speaker_2"], "duration_bin": "0.50-1.00"}
+      ],
+      "pairwise": [
+        {"speaker_a": "speaker_1", "speaker_b": "speaker_2", "overlap_cs": 100, "num_events": 2}
+      ],
+      "pairwise_total_cs": 100,
+      "atoms": [
+        {"start_cs": 0, "end_cs": 50, "speaker_ids": ["speaker_1"]},
+        {"start_cs": 50, "end_cs": 100, "speaker_ids": ["speaker_1", "speaker_2"]},
+        {"start_cs": 100, "end_cs": 150, "speaker_ids": ["speaker_2"]},
+        {"start_cs": 200, "end_cs": 250, "speaker_ids": ["speaker_1"]},
+        {"start_cs": 250, "end_cs": 300, "speaker_ids": ["speaker_1", "speaker_2"]},
+        {"start_cs": 300, "end_cs": 450, "speaker_ids": ["speaker_1"]},
+        {"start_cs": 500, "end_cs": 600, "speaker_ids": ["speaker_2"]},
+        {"start_cs": 850, "end_cs": 940, "speaker_ids": ["speaker_1"]}
+      ],
+      "speakers": {
+        "speaker_1": {"total_cs": 440, "clean_cs": 340, "overlap_cs": 100},
+        "speaker_2": {"total_cs": 250, "clean_cs": 150, "overlap_cs": 100}
+      }
+    },
+    "UEM": {
+      "recording_duration_sec": 8.9,
+      "speech_union_cs": 540,
+      "overlap_cs": 100,
+      "overlap_ratio_speech": 0.18518518518518517,
+      "overlap_ratio_recording": 0.11235955056179775,
+      "num_overlap_events": 2,
+      "overlap_2spk_sec": 1.0,
+      "overlap_3spk_sec": 0.0,
+      "overlap_4plus_sec": 0.0,
+      "last_atom": {"start_cs": 850, "end_cs": 890, "speaker_ids": ["speaker_1"]},
+      "speakers": {
+        "speaker_1": {"total_cs": 390, "clean_cs": 290, "overlap_cs": 100},
+        "speaker_2": {"total_cs": 250, "clean_cs": 150, "overlap_cs": 100}
+      }
+    }
+  },
+  "speaker_occurrences": {
+    "speaker_1": {"total_speech_cs": 440, "clean_speech_cs": 340, "overlap_speech_cs": 100, "overlap_ratio": 0.22727272727272727, "overlap_2spk_sec": 1.0, "overlap_3plus_sec": 0.0, "num_segments": 4, "raw_segment_sum_cs": 490, "turn_count": 3, "mean_turn_sec": 1.4666666666666666, "median_turn_sec": 1.0, "num_overlap_events": 2, "num_unique_co_speakers": 1, "speech_share": 0.6376811594202898, "dominance_rank": 1},
+    "speaker_2": {"total_speech_cs": 250, "clean_speech_cs": 150, "overlap_speech_cs": 100, "overlap_ratio": 0.4, "overlap_2spk_sec": 1.0, "overlap_3plus_sec": 0.0, "num_segments": 3, "raw_segment_sum_cs": 250, "turn_count": 3, "mean_turn_sec": 0.8333333333333334, "median_turn_sec": 1.0, "num_overlap_events": 2, "num_unique_co_speakers": 1, "speech_share": 0.36231884057971014, "dominance_rank": 2}
+  },
+  "speakers_without_occurrence": ["speaker_3"],
+  "turns_merge_gap_0": [
+    {"speaker_local_id": "speaker_1", "start_cs": 0, "end_cs": 100, "num_segments": 1},
+    {"speaker_local_id": "speaker_2", "start_cs": 50, "end_cs": 150, "num_segments": 1},
+    {"speaker_local_id": "speaker_1", "start_cs": 200, "end_cs": 450, "num_segments": 2},
+    {"speaker_local_id": "speaker_2", "start_cs": 250, "end_cs": 300, "num_segments": 1},
+    {"speaker_local_id": "speaker_2", "start_cs": 500, "end_cs": 600, "num_segments": 1},
+    {"speaker_local_id": "speaker_1", "start_cs": 850, "end_cs": 940, "num_segments": 1}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "recording_ids": ["synth(1)", "synth(2)", "synth(3)"],
+  "num_recordings": 3,
+  "splits": {"train": ["synth(1)"], "dev": ["synth(2)"], "test": ["synth(3)"]},
+  "total_audio_sec": 30.0,
+  "segments_total": 22,
+  "segments_valid": 17,
+  "segments_invalid": 5,
+  "annotation_flags_total": 15,
+  "annotation_flag_counts": {
+    "SHORT_SEGMENT": 1,
+    "LONG_INTERNAL_GAP": 2,
+    "IDENTICAL_INTERVAL_OVERLAP_CONVENTION": 1,
+    "SAME_SPEAKER_SELF_OVERLAP": 1,
+    "DUPLICATE_ROW": 1,
+    "ZERO_DURATION": 1,
+    "NEGATIVE_START": 1,
+    "OUT_OF_BOUNDS": 1,
+    "TIMESTAMP_PRECISION": 1,
+    "RTTM_BEYOND_UEM": 1,
+    "UEM_SHORTER_THAN_AUDIO": 1,
+    "UNANNOTATED_TAIL": 1,
+    "MISSING_RTTM": 1,
+    "MISSING_UEM": 1
+  },
+  "audio_qc_flag_counts": {"TELEPHONE_BANDWIDTH_8K": 3, "CLIPPING": 1, "DIGITAL_SILENCE": 1},
+  "FULL": {
+    "speech_union_cs": 1400,
+    "overlap_cs": 250,
+    "overlap_2spk_cs": 200,
+    "overlap_3spk_cs": 50,
+    "overlap_4plus_cs": 0,
+    "num_overlap_events": 4,
+    "events_per_bin": {"<0.25": 0, "0.25-0.50": 0, "0.50-1.00": 3, "1.00-2.00": 1, "2.00-5.00": 0, ">=5.00": 0},
+    "pairwise_rows": 4,
+    "pairwise_total_cs": 350
+  },
+  "UEM": {
+    "speech_union_cs": 1350,
+    "overlap_cs": 250,
+    "num_overlap_events": 4
+  },
+  "speaker_occurrence_rows": 5,
+  "sum_speaker_total_speech_cs": 1700,
+  "turns_merge_gap_0": 11,
+  "exact_dup_groups": {"size_2": 1, "size_3": 1}
+}
