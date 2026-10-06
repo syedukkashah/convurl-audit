@@ -630,7 +630,7 @@ handoff_reviewer/
 │   └── app.py
 │
 └── review_data/
-    └── review_results.jsonl
+    └── review_results__{reviewer_id}.jsonl   # one append-only file per reviewer (blind double review)
 ```
 
 ---
@@ -1295,7 +1295,7 @@ handoff_reviewer/
     queues/double_review_queue.csv
     clips/...
     review_app/app.py
-    review_data/review_results.jsonl
+    review_data/review_results__{reviewer_id}.jsonl
 
 outputs/figures/
     recording_duration_distribution.png
