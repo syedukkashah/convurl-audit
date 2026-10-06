@@ -63,7 +63,7 @@ def run():
     m = pd.read_parquet(d / "clips" / "clips_manifest.parquet")
     h = FULL / "handoff_reviewer"
     csv = {k: pd.read_csv(h / "queues" / v) for k, v in QUEUE_CSV.items()}
-    return {"q": q, "m": m, "h": h, "csv": csv}
+    return {"q": q, "m": m, "h": h, "csv": csv, "dir": FULL}
 
 
 @pytest.fixture(scope="module")
@@ -513,7 +513,8 @@ def test_clip_samples_exact(run, bitmaps):
             cache[rec] = sf.read(str(bitmaps[rec]["wav"]), dtype="int16")
         full, sr = cache[rec]
         s0, s1 = int(qq["clip_start_cs"]) * sr // 100, int(qq["clip_end_cs"]) * sr // 100
-        clip = REPO / r["clip_path"]
+        cp = r["clip_path"]
+        clip = (run["dir"] / cp.split("/", 1)[1]) if cp.startswith("<output_root>/") else REPO / cp
         got, sr2 = sf.read(str(clip), dtype="int16")
         info = sf.info(str(clip))
         if sr2 != sr or info.channels != 1 or info.subtype != "PCM_16":
