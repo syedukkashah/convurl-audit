@@ -16,10 +16,12 @@ def sanitize_id(recording_id: str) -> str:
 
 
 def assert_injective(recording_ids) -> None:
-    ids = list(recording_ids)
-    safe = [sanitize_id(r) for r in ids]
-    if len(set(safe)) != len(set(ids)):
-        raise ValueError("sanitize_id collision among recording IDs")
+    by_safe: dict[str, set[str]] = {}
+    for r in recording_ids:
+        by_safe.setdefault(sanitize_id(r), set()).add(r)
+    clashes = {s: sorted(rs) for s, rs in sorted(by_safe.items()) if len(rs) > 1}
+    if clashes:
+        raise ValueError(f"sanitize_id collision among recording IDs: {clashes}")
 
 
 def domain_of(recording_id: str) -> str:

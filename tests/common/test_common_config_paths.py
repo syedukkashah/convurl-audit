@@ -102,5 +102,32 @@ def test_output_routing(tmp_path, no_env):
 
 
 def test_rel_to_repo_outside_repo(fixture_cfg, tmp_path):
+    # fixture_cfg routes output_root to tmp_path -> stored with the <output_root> prefix, never absolute
     p = tmp_path / "a b" / "c.txt"
-    assert paths.rel_to_repo(fixture_cfg, p) == p.as_posix()
+    assert paths.rel_to_repo(fixture_cfg, p) == "<output_root>/a b/c.txt"
+    assert paths.resolve_stored(fixture_cfg, "<output_root>/a b/c.txt") == tmp_path / "a b" / "c.txt"
+
+
+def test_data_root_outside_repo_is_portable(tmp_path, no_env):
+    """L1: a data_root override outside the repo stores <data_root>/... and leaves config_sha256 unchanged."""
+    a = C.load_config(use_local=False, overrides={"data_root": str(tmp_path / "m1" / "CONVURL")})
+    b = C.load_config(use_local=False, overrides={"data_root": str(tmp_path / "m2 (copy)" / "CONVURL")})
+    base = C.load_config(use_local=False)
+    assert a.config_sha256 == b.config_sha256 == base.config_sha256
+    # where outputs go does not change the hash (QA C4 R2), real settings do
+    assert C.load_config(use_local=False, overrides={"run_name": "x"}).config_sha256 == base.config_sha256
+    assert C.load_config(use_local=False, overrides={"sampling": {"seed": 1}}).config_sha256 != base.config_sha256
+    wav = paths.audio_path(b, "politics(1)")
+    stored = paths.rel_to_repo(b, wav)
+    assert stored == "<data_root>/wav/wav/politics(1).wav"
+    assert paths.resolve_stored(b, stored) == wav
+    # the default (in-repo) data_root still stores repo-relative paths, unchanged
+    assert paths.rel_to_repo(base, paths.audio_path(base, "politics(1)")) == \
+        "Conversations in the wild/CONVURL/CONVURL/wav/wav/politics(1).wav"
+    assert paths.resolve_stored(base, "configs/audit.yaml") == C.REPO_ROOT / "configs" / "audit.yaml"
+
+
+def test_env_var_data_root_does_not_change_hash(monkeypatch, no_env):
+    base = C.load_config(use_local=False)
+    monkeypatch.setenv(C.DATA_ROOT_ENV, "/elsewhere/CONVURL")
+    assert C.load_config(use_local=False).config_sha256 == base.config_sha256

@@ -45,7 +45,7 @@ def run(cfg: AuditConfig, recording_ids: Iterable[str] | None = None) -> dict[st
     occ = C.speaker_occurrences(seg, atoms, events, pw, turns)
     sens = C.turn_sensitivity(seg, tcfg["sensitivity_gaps_sec"], tcfg["short_turn_sec"], tcfg["long_turn_sec"], ids)
     split_of = {str(r): str(s) for r, s in zip(seg["recording_id"], seg["split"])}
-    summary = C.speaker_summary(occ, split_of)
+    summary = C.speaker_summary(occ, split_of, float(tcfg["merge_gap_sec"]))
     stats = C.corpus_stats(occ, ids)
 
     out_dir = paths.ensure(paths.intermediate_dir(cfg, STAGE))

@@ -17,7 +17,7 @@ import pandas as pd
 
 from convurl_audit.common import io, paths, provenance, schemas
 from convurl_audit.common.config import AuditConfig
-from convurl_audit.common.ids import domain_of, natural_key, sanitize_id
+from convurl_audit.common.ids import assert_injective, domain_of, natural_key, sanitize_id
 from convurl_audit.inventory.audio_files import HashCache, hash_file, read_header, zip_members
 from convurl_audit.inventory.discovery import SOURCES, discover, resolve_split
 from convurl_audit.inventory.flags import flags_frame, make_flag
@@ -62,6 +62,7 @@ def build(cfg: AuditConfig, recording_ids: list[str] | None = None,
     """Pure-ish core: returns (recordings_base, flags, report, notes). No files written except the cache."""
     disc = discover(cfg)
     all_ids = disc.all_ids()
+    assert_injective(all_ids)  # safe_id collisions would collide segment/event IDs and clip names (H1)
     if recording_ids is None:
         ids = all_ids
     else:

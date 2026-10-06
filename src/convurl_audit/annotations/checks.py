@@ -30,7 +30,11 @@ Per recording (valid segments)
   LONG_INTERNAL_GAP          each gap in the union of valid speech > long_gap_sec.
   IDENTICAL_INTERVAL_OVERLAP_CONVENTION (INFO)  cross-speaker overlap exists and 100% of it is
                              covered by exact_dup groups.
-  MISSING_RTTM / MISSING_UEM known recording without RTTM rows / UEM rows.
+  MISSING_RTTM / MISSING_UEM known recording without RTTM rows / UEM rows (a recording whose RTTM rows
+                             are all malformed has rows: it gets MALFORMED_LINE only).
+
+flag_id = stable_id of the flag's content; a (practically impossible) collision is disambiguated
+deterministically instead of failing the stage (see _Flags._unique_ids).
 
 Different-speaker overlap is never flagged.
 """
@@ -125,16 +129,31 @@ class _Flags:
     def frame(self) -> pd.DataFrame:
         if not self.rows:
             return S.empty_frame(S.ANNOTATION_FLAGS)
-        df = pd.DataFrame(self.rows, columns=S.ANNOTATION_FLAGS.names)
+        df = pd.DataFrame(self._unique_ids(), columns=S.ANNOTATION_FLAGS.names)
         for c in ("start_sec", "end_sec"):
             df[c] = df[c].astype("float64")
         for c in ("flag_id", "recording_id", "speaker_id", "flag_type", "severity", "source",
                   "details", "segment_id"):
             df[c] = df[c].astype("object")
-        dup = df["flag_id"].duplicated(keep=False)
-        if dup.any():
-            raise RuntimeError(f"flag_id collision: {df.loc[dup, ['flag_id', 'flag_type']].to_dict('records')[:5]}")
         return df
+
+    def _unique_ids(self) -> list[dict]:
+        """Rows with collision-free flag_ids. The first row (in the deterministic add order) keeps its
+        stable_id; a later colliding row gets stable_id(original, "collision", k) for the smallest free k.
+        Rows without collisions (all real-data flags) are unchanged."""
+        seen: set[str] = set()
+        out = []
+        for row in self.rows:
+            fid, k = row["flag_id"], 0
+            while fid in seen:
+                k += 1
+                fid = stable_id(row["flag_id"], "collision", k)
+            if k:
+                log.warning("flag_id collision for %s %s; disambiguated %s -> %s",
+                            row["recording_id"], row["flag_type"], row["flag_id"], fid)
+            seen.add(fid)
+            out.append({**row, "flag_id": fid})
+        return out
 
 
 # --------------------------------------------------------------------------------------------
@@ -280,6 +299,8 @@ def analyze(
         rows.append({"rec": r, "segment_id": seg_id, "invalid": set(), "start": r.start_cs,
                      "end": r.end_cs, "dur": r.dur_cs, "speaker": r.speaker})
 
+    # recordings named by any RTTM row, even an unparseable one (MISSING_RTTM only when there are none)
+    rttm_seen = {r.recording_id for r in records if r.recording_id is not None}
     by_rec: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         by_rec[row["rec"].recording_id].append(row)
@@ -383,7 +404,7 @@ def analyze(
         gaps = internal_gaps(speech)
         largest_gap = max((e - s for s, e in gaps), default=None)
 
-        if rec_id not in by_rec or not by_rec[rec_id]:
+        if rec_id not in rttm_seen:
             flags.add("MISSING_RTTM", rec_id, details={"split": known_splits.get(rec_id)})
         if uem is None:
             flags.add("MISSING_UEM", rec_id, details={"split": known_splits.get(rec_id)})

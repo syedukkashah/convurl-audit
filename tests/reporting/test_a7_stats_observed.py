@@ -97,3 +97,50 @@ def test_observed_empty():
     assert len(obs) == 1 and "pending" in obs.iloc[0]["note"]
     agr, cms = O.agreement(core.finalize(__import__("pandas").DataFrame()), seed=1)
     assert (agr["n_pairs"] == 0).all() and set(agr["status"]) == {"insufficient data"}
+
+
+def test_overlap_cells_never_rate_on_zero_items(findings):
+    """N1: every duration-bin x speaker-count cell is listed; empty / all-UNCERTAIN cells get n=0 and no rate,
+    and an item counts under its own bin (the stratum of the event), not the bin it was borrowed for."""
+    import pandas as pd
+
+    from convurl_audit.reporting import reports as R
+
+    extra = findings[findings["review_id"] == "O0001"].copy()
+    extra["review_id"], extra["stratum"], extra["overlap_present"] = "O0099", "3spk|1.00-2.00", "UNCERTAIN"
+    extra["audible_speaker_count"] = "UNCERTAIN"
+    f = pd.concat([findings, extra], ignore_index=True)
+    cells = {c: 5 for c in O.OVERLAP_CELLS}
+    cells.update({"2spk|<0.25": 0, "3spk|<0.25": 0, "3spk|0.25-0.50": 0, "3spk|0.50-1.00": 0})
+    obs = O.observed_findings(f, seed=1, n_boot=200, overlap_cell_events=cells)
+    assert obs["finding_id"].is_unique
+    conf = obs[obs["metric"] == "overlap_confirmed_rate"].set_index("group")
+    assert set(O.OVERLAP_CELLS) <= set(conf.index)
+    assert conf.loc["2spk|1.00-2.00", "value"] == 1.0 and conf.loc["2spk|1.00-2.00", "n"] == 1
+    # all answers UNCERTAIN -> 0 decided items -> no rate
+    assert conf.loc["3spk|1.00-2.00", "n"] == 0 and math.isnan(conf.loc["3spk|1.00-2.00", "value"])
+    assert conf.loc["3spk|1.00-2.00", "note"] == "no items"
+    # empty in the corpus -> says so and points at the borrowing
+    assert conf.loc["3spk|<0.25", "n"] == 0 and math.isnan(conf.loc["3spk|<0.25", "value"])
+    assert "0 RTTM overlap events" in conf.loc["3spk|<0.25", "note"] and "borrowed_for" in conf.loc["3spk|<0.25", "note"]
+    assert "5 RTTM overlap events" in conf.loc["2spk|>=5.00", "note"]
+    # global invariant: no value on n == 0
+    zero = obs[obs["n"] == 0]
+    assert zero["value"].isna().all() and zero["note"].str.startswith("no items").all()
+    # the report shows "no items", never a percentage, for those cells
+    ctx = R.Context(meas=None, obs=obs, agr=O.agreement(f, seed=1, n_boot=50)[0], findings=f, status="SIMULATED",
+                    queue_sizes=None, tables=None, recordings=None)
+    lines = R.human_section(ctx)
+    row = next(x for x in lines if x.startswith("| 3spk\\|<0.25 | overlap_confirmed_rate"))
+    assert "| no items | - | 0 |" in row
+    assert any("3spk\\|<0.25" in x and "0 RTTM overlap events" in x for x in lines)
+
+
+def test_overlap_cell_event_counts():
+    import pandas as pd
+
+    ev = pd.DataFrame({"scope": ["FULL", "FULL", "FULL", "UEM"], "active_speaker_count": [2, 3, 2, 2],
+                       "duration_bin": ["0.25-0.50", "1.00-2.00", "0.25-0.50", "<0.25"]})
+    c = O.overlap_cell_event_counts(ev)
+    assert c["2spk|0.25-0.50"] == 2 and c["3spk|1.00-2.00"] == 1 and c["2spk|<0.25"] == 0
+    assert list(c) == list(O.OVERLAP_CELLS)

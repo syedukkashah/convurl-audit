@@ -135,7 +135,8 @@ def run(cfg: AuditConfig, recording_ids: Iterable[str] | None = None) -> dict[st
     # findings -----------------------------------------------------------------------------
     meas = measured.measured_findings(t)
     out["measured_findings"] = io.write_csv(meas, rdir / "measured_findings.csv")
-    obs = observed.observed_findings(findings, seed, queue_sizes=sizes)
+    obs = observed.observed_findings(findings, seed, queue_sizes=sizes,
+                                     overlap_cell_events=observed.overlap_cell_event_counts(t.overlap_events))
     agr, confusions = observed.agreement(findings, seed)
     obs.insert(len(obs.columns), "data_status", status)
     agr.insert(len(agr.columns), "data_status", status)

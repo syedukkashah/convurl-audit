@@ -15,9 +15,9 @@ Human-evidence status: **NO_REVIEWS**. Evidence types are kept separate (CLAUDE.
 
 - 9,573 RTTM segments, 0 structurally invalid; durations 0.03-310.85 s (median 2.87 s); 15 shorter than 0.25 s [MEAS-028, MEAS-031, MEAS-033].
 - Overlap convention: every cross-speaker overlap is an identical interval duplicated per speaker - 2,173 pairs + 105 triplets, 0 partial overlaps. A speaker's turn is cut at every overlap boundary and staggered onsets/offsets are not represented [MEAS-035, MEAS-036, MEAS-038].
-- RTTM extends past the UEM end in 33 recordings (politics 0.09-0.98 s, scholar 0.82-23.56 s); the UEM ends 1.79-23.67 s before the WAV end in scholar recordings [MEAS-046, MEAS-048].
+- RTTM extends past the UEM end in 33 recordings (politics 0.09-0.98 s, scholar 0.82-23.56 s); the UEM ends 1.79-23.67 s before the WAV end in scholar recordings [MEAS-046, MEAS-047, MEAS-048, MEAS-050].
 - Unannotated audio: scholar(4) tail 370.14 s, scholar(18) tail 76.96 s; largest internal gaps scholar(17) 37.79 s, politics(6) 25.81 s [MEAS-052, MEAS-053, MEAS-054, MEAS-055].
-- Structural flags (different-speaker overlap is not a flag): OUT_OF_BOUNDS 1, RTTM_BEYOND_UEM 33, UEM_SHORTER_THAN_AUDIO 18, UNANNOTATED_TAIL 2, LONG_INTERNAL_GAP 9, SHORT_SEGMENT 15, IDENTICAL_INTERVAL_OVERLAP_CONVENTION 38.
+- Structural flags (different-speaker overlap is not a flag): OUT_OF_BOUNDS 1, RTTM_BEYOND_UEM 33, UEM_SHORTER_THAN_AUDIO 18, UNANNOTATED_TAIL 2, LONG_INTERNAL_GAP 9, SHORT_SEGMENT 15, IDENTICAL_INTERVAL_OVERLAP_CONVENTION 38 [MEAS-039, MEAS-040, MEAS-041, MEAS-042, MEAS-043, MEAS-044, MEAS-045].
 
 ### A3. Speakers
 
@@ -27,12 +27,14 @@ Human-evidence status: **NO_REVIEWS**. Evidence types are kept separate (CLAUDE.
 
 ### A4. Turns (merge-gap dependence is a key finding)
 
-| merge gap | turns | median turn (s) | turns < 1 s |
+Same-speaker segments are merged into a turn when the gap between them is ≤ g (inclusive: many gaps are exactly 0.10 s, 0.25 s or 0.50 s, so `<` would give different counts).
+
+| merged when gap ≤ g | turns | median turn (s) | turns < 1 s |
 |---|---|---|---|
-| 0 s | 8,479 | 3.35 | 1059 |
-| 0.1 s | 6,237 | 4.95 | 741 |
-| 0.25 s | 5,634 | 5.56 | 708 |
-| 0.5 s | 5,314 | 5.80 | 679 |
+| g = 0 s | 8,479 | 3.35 | 1059 |
+| g = 0.1 s | 6,237 | 4.95 | 741 |
+| g = 0.25 s | 5,634 | 5.56 | 708 |
+| g = 0.5 s | 5,314 | 5.80 | 679 |
 
 Raw segments: 9,573. Turn count falls by 37.3% between the smallest and largest gap [MEAS-087].
 
@@ -61,7 +63,7 @@ Interpretations, not whole-corpus measurements. Each names the evidence it rests
 2. **INFERRED** - Multi-party overlap is under-represented: 3-speaker overlap is 422 s and there is no 4+ overlap. Evidence: MEAS-093, MEAS-094, MEAS-104.
 3. **INFERRED** - Long overlap is a minority: 273 of 2234 events (12.2%) last >= 5 s. Whether this reflects the conversations or the annotation style needs listening (pending). Evidence: MEAS-113, MEAS-095.
 4. **INFERRED** - Overlap density varies roughly 0.42%-19.17% between recordings, so small dev/test splits (3/4 recordings) give high-variance overlap metrics. Evidence: MEAS-116, MEAS-117, MEAS-005, MEAS-006.
-5. **INFERRED** - Turn-level statistics are definition-dependent (turn count changes by 37.3% across merge gaps); any reported turn statistic must state its gap. Evidence: MEAS-087.
+5. **INFERRED** - Turn-level statistics are definition-dependent (turn count changes by 37.3% across merge gaps); any reported turn statistic must state its rule (merged when gap ≤ g). Evidence: MEAS-087.
 6. **INFERRED** - Speaker-disjoint evaluation cannot be verified: speaker labels are local per recording and no speaker metadata exists, so the same person may appear in train and test (leakage risk unmeasured). Evidence: MEAS-056, MEAS-020.
 7. **INFERRED** - 8 kHz telephone bandwidth limits transfer to wideband (16 kHz) models and recordings. Evidence: MEAS-015.
 8. **INFERRED** - Without transcripts CONVURL supports diarization only, not ASR or speaker-attributed ASR. Evidence: MEAS-020.

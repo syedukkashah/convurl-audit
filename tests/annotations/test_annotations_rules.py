@@ -301,3 +301,28 @@ def test_timestamp_precision_one_flag_per_line():
     f = flags_of(res, "TIMESTAMP_PRECISION")
     assert len(f) == 1 and set(json.loads(f.details[0])["fields"]) == {"start", "duration"}
     assert (res.segments.start_cs.iloc[0], res.segments.duration_cs.iloc[0]) == (700, 51)
+
+
+def test_all_malformed_rows_are_not_missing_rttm():
+    """L4: rows exist but none parse -> MALFORMED_LINE only, never MISSING_RTTM."""
+    res = run([f"SPEAKER {REC} 1 abc 1.00 <NA> <NA> speaker_1 <NA> <NA>", f"SPEAKER {REC} 1 2.00"],
+              audio=Fraction(100))
+    assert "MISSING_RTTM" not in types(res)
+    assert types(res).count("MALFORMED_LINE") == 2
+    # a known recording with no RTTM row at all still gets MISSING_RTTM
+    assert "MISSING_RTTM" in types(run([], audio=Fraction(100)))
+
+
+def test_flag_id_collision_is_disambiguated(monkeypatch):
+    """L5: a stable_id collision must not abort the stage; ids become unique deterministically."""
+    from convurl_audit.annotations import checks
+
+    lines = [L("1.00", "0.10"), L("5.00", "0.10"), L("9.00", "0.10")]  # three SHORT_SEGMENT flags
+    normal = run(lines, audio=Fraction(100))
+    real = checks.stable_id
+    monkeypatch.setattr(checks, "stable_id",
+                        lambda *parts, length=10: real(*parts, length=length) if "collision" in parts else "c0ffee")
+    a, b = run(lines, audio=Fraction(100)), run(lines, audio=Fraction(100))
+    assert a.flags["flag_id"].is_unique and len(a.flags) == len(normal.flags)
+    assert list(a.flags["flag_id"]) == list(b.flags["flag_id"])  # deterministic
+    assert "c0ffee" in set(a.flags["flag_id"])  # the first occurrence keeps its id

@@ -91,9 +91,8 @@ def check_handoff(cfg) -> None:
     # clips are frame-exact slices of the source
     assert len(manifest) == len(internal)
     for m in manifest.itertuples():
-        clip = cfg.repo_root / m.clip_path if not Path(m.clip_path).is_absolute() else Path(m.clip_path)
-        if not clip.exists():
-            clip = Path(m.clip_path)
+        assert not Path(m.clip_path).is_absolute()  # portable stored paths (repo-relative or <output_root>/...)
+        clip = paths.resolve_stored(cfg, m.clip_path)
         data, sr = sf.read(str(clip), dtype="int16")
         info = sf.info(str(clip))
         assert sr == m.sample_rate and info.subtype == "PCM_16" and info.channels == 1

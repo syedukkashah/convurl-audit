@@ -70,8 +70,9 @@ def test_sanitize_injective_over_corpus_ids():
     ids = [f"politics({i})" for i in range(1, 21)] + [f"scholar({i})" for i in range(1, 19)]
     assert_injective(ids)
     assert len({sanitize_id(i) for i in ids}) == 38
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match=r"politics-1.*politics\(1\)"):
         assert_injective(["politics(1)", "politics-1"])
+    assert_injective(["politics(1)", "politics(1)"])  # repeats of one ID are not a collision
 
 
 def test_domain_of():

@@ -117,3 +117,15 @@ def test_exposure_buckets_boundaries():
     assert C.exposure_bucket(5, 100) == "moderate"
     assert C.exposure_bucket(20, 100) == "moderate"
     assert C.exposure_bucket(21, 100) == "heavy"
+
+
+def test_merge_rule_is_stated_inclusive():
+    """N2: turn-merge outputs state "merged when gap <= g" (inclusive) next to the numbers."""
+    seg = segs([("speaker_1", 0, 90), ("speaker_1", 100, 200)])  # gap exactly 0.10 s
+    s = C.turn_sensitivity(seg, [0.0, 0.1], 1.0, 30.0, [RID]).set_index(["recording_id", "merge_gap_sec"])
+    assert s.loc[(RID, 0.1), "num_turns"] == 1  # gap == g merges
+    assert s.loc[(RID, 0.1), "merge_rule"] == "merged when gap <= 0.1 s"
+    assert s.loc[(RID, 0.0), "merge_rule"] == "merged when gap <= 0 s"
+    occ, _ = occ_for([("speaker_1", 0, 90), ("speaker_1", 100, 200)])
+    summ = C.speaker_summary(occ.reset_index(), {RID: "train"}, 0.0)
+    assert set(summ["turn_merge_rule"]) == {"merged when gap <= 0 s"}

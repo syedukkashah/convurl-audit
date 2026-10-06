@@ -49,6 +49,17 @@ class _M:
         return df
 
 
+OVERLAP_CELLS = tuple(f"{g}|{b}" for g in ("2spk", "3spk") for b in S.DURATION_BIN_LABELS)
+
+
+def overlap_cell_event_counts(events: pd.DataFrame) -> dict[str, int]:
+    """FULL-scope RTTM overlap events per speaker-count x duration-bin cell (2spk = max 2, 3spk = max >= 3)."""
+    ev = events[events["scope"] == "FULL"] if "scope" in events.columns else events
+    grp = ev["active_speaker_count"].map(lambda k: "2spk" if k == 2 else "3spk").astype(str)
+    cnt = (grp + "|" + ev["duration_bin"].astype(str)).value_counts()
+    return {c: int(cnt.get(c, 0)) for c in OVERLAP_CELLS}
+
+
 def _r(x, nd=2):
     return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), nd)
 
@@ -185,14 +196,17 @@ def measured_findings(t: Tables) -> pd.DataFrame:
     corp = ts[ts["recording_id"] == "ALL"].sort_values("merge_gap_sec")
     for _, r in corp.iterrows():
         g = f"{float(r['merge_gap_sec']):g}s"
+        rule = f"same-speaker segments merged when gap <= {float(r['merge_gap_sec']):g} s"
         m.add("turns", f"num_turns_merge_gap_{g}", int(r["num_turns"]), "turns", "corpus", "turn_sensitivity",
-              note=f"from {int(r['num_segments'])} raw RTTM segments")
-        m.add("turns", f"median_turn_sec_merge_gap_{g}", _r(r["median_turn_sec"]), "s", "corpus", "turn_sensitivity")
-        m.add("turns", f"short_turns_lt1s_merge_gap_{g}", int(r["short_turns"]), "turns", "corpus", "turn_sensitivity")
+              note=f"from {int(r['num_segments'])} raw RTTM segments; {rule}")
+        m.add("turns", f"median_turn_sec_merge_gap_{g}", _r(r["median_turn_sec"]), "s", "corpus", "turn_sensitivity",
+              note=rule)
+        m.add("turns", f"short_turns_lt1s_merge_gap_{g}", int(r["short_turns"]), "turns", "corpus", "turn_sensitivity",
+              note=rule)
     if len(corp) >= 2:
         n0, n1 = int(corp.iloc[0]["num_turns"]), int(corp.iloc[-1]["num_turns"])
         m.add("turns", "turn_count_drop_gap0_to_max_gap_pct", _r(100 * (n0 - n1) / n0, 1), "%", "corpus",
-              "turn_sensitivity", note="turn statistics depend strongly on the merge gap (key finding)")
+              "turn_sensitivity", note="turn statistics depend strongly on the merge gap g (merged when gap <= g; key finding)")
 
     # -------------------------------------------------------------- overlap
     osum = t.overlap_summary
@@ -246,6 +260,11 @@ def measured_findings(t: Tables) -> pd.DataFrame:
         share = pw.groupby("recording_id")["overlap_cs"].agg(lambda x: x.max() / x.sum())
         m.add("overlap", "top_pair_share_of_recording_pair_overlap_median", _r(share.median(), 4), "share", "FULL",
               "pairwise_overlap", note="how concentrated overlap is in one speaker pair per recording")
+    # appended last so earlier finding_ids stay stable; empty cells matter for the overlap-validation strata
+    for cell, n in overlap_cell_event_counts(t.overlap_events).items():
+        m.add("overlap", f"overlap_events_cell_{cell}", n, "events", "FULL", "overlap_events",
+              note="speaker count = event maximum; empty cell: no RTTM events, so no review items can come from it"
+              if n == 0 else "speaker count = event maximum")
     return m.frame()
 
 

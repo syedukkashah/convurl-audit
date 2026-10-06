@@ -31,6 +31,12 @@ STAGE = "clips"
 QUEUE_FILES = {q: f"{q}_queue.csv" for q in S.QUEUES}
 
 
+
+def _out_rel(cfg, p: Path) -> str:
+    """``<output_root>/handoff_reviewer/...``: portable and independent of the run name (QA C4 R1)."""
+    rel = Path(p).resolve().relative_to(paths.output_root(cfg).resolve()).as_posix()
+    return f"{paths.OUTPUT_ROOT_PREFIX}/{rel}"
+
 def input_paths(cfg: AuditConfig) -> dict[str, Path]:
     return {
         "queue_internal": paths.intermediate_dir(cfg, "sampling") / "queue_internal.parquet",
@@ -141,8 +147,9 @@ def run(cfg: AuditConfig, recording_ids: list[str] | None = None) -> dict[str, P
         rows.append(dict(
             review_id=review_id, queue=queue, recording_id=rid,
             source_audio_path=paths.rel_to_repo(cfg, src), source_audio_sha256=src_sha,
-            clip_path=paths.rel_to_repo(cfg, clip_path), clip_sha256=clip_sha,
-            timeline_path=None if tl_rel is None else paths.rel_to_repo(cfg, handoff / tl_rel),
+            # stored relative to the run's output root so the table is identical for every run name
+            clip_path=_out_rel(cfg, clip_path), clip_sha256=clip_sha,
+            timeline_path=None if tl_rel is None else _out_rel(cfg, handoff / tl_rel),
             clip_start_sec=cs0 / 100, clip_end_sec=cs1 / 100, target_start_sec=ts, target_end_sec=te,
             start_frame=start_frame, num_frames=num_frames, sample_rate=sr,
         ))

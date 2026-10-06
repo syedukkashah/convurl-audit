@@ -73,19 +73,19 @@ MEAS-071,speakers,dominant_speaker_share_median,0.2995,share,corpus,speaker_occu
 MEAS-072,speakers,dominant_speaker_share_max,0.5653,share,corpus,speaker_occurrences,MEASURED,
 MEAS-073,speakers,recordings_speaker_1_not_dominant,20,recordings,corpus,speaker_occurrences,MEASURED,speaker_1 is not reliably the dominant speaker
 MEAS-074,speakers,max_to_min_speaker_speech_ratio_median,7.21,ratio,corpus,speaker_occurrences,MEASURED,within-recording speaker imbalance
-MEAS-075,turns,num_turns_merge_gap_0s,8479,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments
-MEAS-076,turns,median_turn_sec_merge_gap_0s,3.35,s,corpus,turn_sensitivity,MEASURED,
-MEAS-077,turns,short_turns_lt1s_merge_gap_0s,1059,turns,corpus,turn_sensitivity,MEASURED,
-MEAS-078,turns,num_turns_merge_gap_0.1s,6237,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments
-MEAS-079,turns,median_turn_sec_merge_gap_0.1s,4.95,s,corpus,turn_sensitivity,MEASURED,
-MEAS-080,turns,short_turns_lt1s_merge_gap_0.1s,741,turns,corpus,turn_sensitivity,MEASURED,
-MEAS-081,turns,num_turns_merge_gap_0.25s,5634,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments
-MEAS-082,turns,median_turn_sec_merge_gap_0.25s,5.56,s,corpus,turn_sensitivity,MEASURED,
-MEAS-083,turns,short_turns_lt1s_merge_gap_0.25s,708,turns,corpus,turn_sensitivity,MEASURED,
-MEAS-084,turns,num_turns_merge_gap_0.5s,5314,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments
-MEAS-085,turns,median_turn_sec_merge_gap_0.5s,5.8,s,corpus,turn_sensitivity,MEASURED,
-MEAS-086,turns,short_turns_lt1s_merge_gap_0.5s,679,turns,corpus,turn_sensitivity,MEASURED,
-MEAS-087,turns,turn_count_drop_gap0_to_max_gap_pct,37.3,%,corpus,turn_sensitivity,MEASURED,turn statistics depend strongly on the merge gap (key finding)
+MEAS-075,turns,num_turns_merge_gap_0s,8479,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments; same-speaker segments merged when gap <= 0 s
+MEAS-076,turns,median_turn_sec_merge_gap_0s,3.35,s,corpus,turn_sensitivity,MEASURED,same-speaker segments merged when gap <= 0 s
+MEAS-077,turns,short_turns_lt1s_merge_gap_0s,1059,turns,corpus,turn_sensitivity,MEASURED,same-speaker segments merged when gap <= 0 s
+MEAS-078,turns,num_turns_merge_gap_0.1s,6237,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments; same-speaker segments merged when gap <= 0.1 s
+MEAS-079,turns,median_turn_sec_merge_gap_0.1s,4.95,s,corpus,turn_sensitivity,MEASURED,same-speaker segments merged when gap <= 0.1 s
+MEAS-080,turns,short_turns_lt1s_merge_gap_0.1s,741,turns,corpus,turn_sensitivity,MEASURED,same-speaker segments merged when gap <= 0.1 s
+MEAS-081,turns,num_turns_merge_gap_0.25s,5634,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments; same-speaker segments merged when gap <= 0.25 s
+MEAS-082,turns,median_turn_sec_merge_gap_0.25s,5.56,s,corpus,turn_sensitivity,MEASURED,same-speaker segments merged when gap <= 0.25 s
+MEAS-083,turns,short_turns_lt1s_merge_gap_0.25s,708,turns,corpus,turn_sensitivity,MEASURED,same-speaker segments merged when gap <= 0.25 s
+MEAS-084,turns,num_turns_merge_gap_0.5s,5314,turns,corpus,turn_sensitivity,MEASURED,from 9573 raw RTTM segments; same-speaker segments merged when gap <= 0.5 s
+MEAS-085,turns,median_turn_sec_merge_gap_0.5s,5.8,s,corpus,turn_sensitivity,MEASURED,same-speaker segments merged when gap <= 0.5 s
+MEAS-086,turns,short_turns_lt1s_merge_gap_0.5s,679,turns,corpus,turn_sensitivity,MEASURED,same-speaker segments merged when gap <= 0.5 s
+MEAS-087,turns,turn_count_drop_gap0_to_max_gap_pct,37.3,%,corpus,turn_sensitivity,MEASURED,turn statistics depend strongly on the merge gap g (merged when gap <= g; key finding)
 MEAS-088,overlap,speech_union_sec_FULL,84604.57,s,FULL,overlap_recording_summary,MEASURED,
 MEAS-089,overlap,overlap_sec_FULL,6358.35,s,FULL,overlap_recording_summary,MEASURED,
 MEAS-090,overlap,overlap_pct_of_speech_FULL,7.52,%,FULL,overlap_recording_summary,MEASURED,
@@ -120,3 +120,15 @@ MEAS-118,overlap,per_recording_overlap_pct_median,6.83,%,FULL,overlap_recording_
 MEAS-119,overlap,speaker_pairs_with_overlap,247,pairs,FULL,pairwise_overlap,MEASURED,of 780 possible within-recording speaker pairs
 MEAS-120,overlap,top_pair_overlap_sec,212.92,s,scholar(1),pairwise_overlap,MEASURED,speaker_3 <-> speaker_4
 MEAS-121,overlap,top_pair_share_of_recording_pair_overlap_median,0.3872,share,FULL,pairwise_overlap,MEASURED,how concentrated overlap is in one speaker pair per recording
+MEAS-122,overlap,overlap_events_cell_2spk|<0.25,0,events,FULL,overlap_events,MEASURED,"speaker count = event maximum; empty cell: no RTTM events, so no review items can come from it"
+MEAS-123,overlap,overlap_events_cell_2spk|0.25-0.50,17,events,FULL,overlap_events,MEASURED,speaker count = event maximum
+MEAS-124,overlap,overlap_events_cell_2spk|0.50-1.00,216,events,FULL,overlap_events,MEASURED,speaker count = event maximum
+MEAS-125,overlap,overlap_events_cell_2spk|1.00-2.00,757,events,FULL,overlap_events,MEASURED,speaker count = event maximum
+MEAS-126,overlap,overlap_events_cell_2spk|2.00-5.00,902,events,FULL,overlap_events,MEASURED,speaker count = event maximum
+MEAS-127,overlap,overlap_events_cell_2spk|>=5.00,239,events,FULL,overlap_events,MEASURED,speaker count = event maximum
+MEAS-128,overlap,overlap_events_cell_3spk|<0.25,0,events,FULL,overlap_events,MEASURED,"speaker count = event maximum; empty cell: no RTTM events, so no review items can come from it"
+MEAS-129,overlap,overlap_events_cell_3spk|0.25-0.50,0,events,FULL,overlap_events,MEASURED,"speaker count = event maximum; empty cell: no RTTM events, so no review items can come from it"
+MEAS-130,overlap,overlap_events_cell_3spk|0.50-1.00,0,events,FULL,overlap_events,MEASURED,"speaker count = event maximum; empty cell: no RTTM events, so no review items can come from it"
+MEAS-131,overlap,overlap_events_cell_3spk|1.00-2.00,18,events,FULL,overlap_events,MEASURED,speaker count = event maximum
+MEAS-132,overlap,overlap_events_cell_3spk|2.00-5.00,51,events,FULL,overlap_events,MEASURED,speaker count = event maximum
+MEAS-133,overlap,overlap_events_cell_3spk|>=5.00,34,events,FULL,overlap_events,MEASURED,speaker count = event maximum

@@ -15,6 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = REPO_ROOT / "configs" / "audit.yaml"
 LOCAL_OVERRIDE = REPO_ROOT / "configs" / "local.yaml"
 DATA_ROOT_ENV = "CONVURL_DATA_ROOT"
+DATA_ROOT_TOKEN = "<data_root>"
 
 
 def _deep_merge(base: dict, override: Mapping) -> dict:
@@ -63,7 +64,11 @@ def load_config(
         data["data_root"] = os.environ[DATA_ROOT_ENV]
     if overrides:
         data = _deep_merge(data, overrides)
-    canonical = json.dumps(data, sort_keys=True, default=str).encode("utf-8")
+    # where the data lives is machine-specific: hash with data_root normalised (it is recorded
+    # separately in each run manifest) so the same config hashes the same on every machine
+    # likewise run_name / output_root only choose where outputs go, not what is computed (QA C4 R2)
+    canonical = json.dumps({**data, "data_root": DATA_ROOT_TOKEN, "run_name": "<run>", "output_root": "<output_root>"},
+                           sort_keys=True, default=str).encode("utf-8")
     return AuditConfig(
         raw=_freeze(data),
         repo_root=Path(repo_root) if repo_root else REPO_ROOT,

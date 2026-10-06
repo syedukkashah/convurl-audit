@@ -100,6 +100,7 @@ def write_run_manifest(
         "package_versions": package_versions(),
         "git": git_state(cfg.repo_root),
         "config_sha256": cfg.config_sha256,
+        "data_root": str(cfg.get("data_root")),  # as configured; not part of config_sha256
         "run_name": cfg.get("run_name", "main"),
         "inputs": [_file_entry(cfg, Path(p), hash_inputs, False) for p in sorted(map(Path, inputs), key=str)],
         "outputs": [_file_entry(cfg, Path(p), True, True) for p in sorted(map(Path, outputs), key=str)],

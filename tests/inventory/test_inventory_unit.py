@@ -7,6 +7,7 @@ import pytest
 
 from a1_synth import make_corpus
 from convurl_audit.common import io, paths, schemas
+from convurl_audit.common.config import DEFAULT_CONFIG, load_config
 from convurl_audit.inventory import discovery, stage
 from convurl_audit.inventory.audio_files import HashCache, hash_file, read_header
 
@@ -126,3 +127,30 @@ def test_run_writes_outputs_and_is_reproducible(tmp_path):
     d = paths.intermediate_dir(cfg, "inventory")
     assert (d / "run_manifest.json").is_file() and (d / "sha256_cache.json").is_file()
     assert out1["inventory_report"].read_text(encoding="utf-8").startswith("recording_id,")
+
+
+def test_sanitize_collision_fails_loudly(tmp_path):
+    """L2: politics(1) and politics-1 share a safe_id -> the inventory stage must fail (H1)."""
+    cfg, root = make_corpus(tmp_path)
+    (root / "convurl.test.lst").write_bytes(b"politics(3)\npolitics-1")
+    with pytest.raises(ValueError, match="sanitize_id collision"):
+        stage.build(cfg)
+
+
+def test_data_root_outside_repo_stores_portable_paths(tmp_path):
+    """L1: with the repo elsewhere, table paths are <data_root>/..., never absolute."""
+    _, root = make_corpus(tmp_path)
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    cfg = load_config(DEFAULT_CONFIG, overrides={"data_root": str(root), "output_root": str(tmp_path / "out"),
+                                                  "run_name": "main", "audio_qc": {"chunk_frames": 1000}},
+                      repo_root=repo, use_local=False)
+    rec, _, _, _ = stage.build(cfg)
+    r = rec.set_index("recording_id")
+    assert r.loc["politics(1)", "audio_path"] == "<data_root>/wav/wav/politics(1).wav"
+    assert r.loc["politics(1)", "rttm_path"] == "<data_root>/convurl.train.rttm"
+    assert r.loc["scholar(2)", "uem_path"] == "<data_root>/convurl.dev.uem"
+    stored = rec[["audio_path", "rttm_path", "uem_path"]].stack().tolist()
+    assert stored and all(s.startswith("<data_root>/") for s in stored)
+    assert not any(tmp_path.as_posix() in s for s in stored)
+    assert paths.resolve_stored(cfg, r.loc["politics(1)", "audio_path"]) == root / "wav" / "wav" / "politics(1).wav"

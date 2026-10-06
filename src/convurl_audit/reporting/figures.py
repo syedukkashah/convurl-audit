@@ -199,7 +199,7 @@ def turn_merge_sensitivity(ts: pd.DataFrame, path: Path) -> Path:
         a1.text(g.index[-1], g.values[-1], f"  {g.values[-1]:,}", color=INK2, fontsize=8, va="center")
     raw = int(corp["num_segments"].iloc[0]) if len(corp) else 0
     a1.set_title(f"Turns after merging (raw segments: {raw:,})", fontsize=9, fontweight="normal", color=INK2)
-    a1.set_xlabel("merge gap (s): same-speaker segments closer than this join")
+    a1.set_xlabel("merge gap g (s): same-speaker segments merged when gap ≤ g")
     a1.set_ylabel("turns")
     a1.legend(loc="upper right")
     a1.set_ylim(0, None)
@@ -209,12 +209,12 @@ def turn_merge_sensitivity(ts: pd.DataFrame, path: Path) -> Path:
         a2.annotate(f"{yv:.2f} s", (xg, yv), xytext=(0, 7), textcoords="offset points", ha="center",
                      color=INK2, fontsize=8)
     a2.set_title("Median turn duration, whole corpus", fontsize=9, fontweight="normal", color=INK2)
-    a2.set_xlabel("merge gap (s)")
+    a2.set_xlabel("merge gap g (s): merged when gap ≤ g")
     a2.set_ylabel("median turn (s)")
     a2.set_ylim(0, corp["median_turn_sec"].max() * 1.25 if len(corp) else 1)
     a2.set_xlim(-0.04, corp["merge_gap_sec"].max() + 0.06 if len(corp) else 1)
     fig.suptitle("Turn statistics depend on the merge gap", x=0.01, ha="left", fontweight="bold", fontsize=11)
-    return _save(fig, path, "Gap 0.0 s still merges the pieces a speaker's turn is cut into at every overlap boundary.")
+    return _save(fig, path, "Gap ≤ 0.0 s still merges the pieces a speaker's turn is cut into at every overlap boundary.")
 
 
 def speaker_overlap_exposure(occ: pd.DataFrame, path: Path) -> Path:

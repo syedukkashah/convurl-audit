@@ -90,6 +90,7 @@ def turn_sensitivity(segments: pd.DataFrame, gaps_sec, short_turn_sec: float, lo
                 "median_turn_sec": median(durs) / 100 if durs else None,
                 "mean_turn_sec": sum(durs) / len(durs) / 100 if durs else None,
                 "short_turn_sec": short_cs / 100, "long_turn_sec": long_cs / 100,
+                "merge_rule": merge_rule(gap / 100),
             })
     return pd.DataFrame(rows)
 
@@ -159,8 +160,14 @@ def exposure_bucket(overlap_cs: int, total_cs: int) -> str:
     return "heavy" if overlap_cs * 100 > 20 * total_cs else "moderate"
 
 
-def speaker_summary(occ: pd.DataFrame, split_of: dict[str, str]) -> pd.DataFrame:
-    """Readable per-speaker table (sorted naturally)."""
+def merge_rule(gap_sec: float) -> str:
+    """Human-readable turn-merge rule (inclusive: 196 same-speaker gaps are exactly 0.10 s)."""
+    return f"merged when gap <= {gap_sec:g} s"
+
+
+def speaker_summary(occ: pd.DataFrame, split_of: dict[str, str],
+                    merge_gap_sec: float | None = None) -> pd.DataFrame:
+    """Readable per-speaker table (sorted naturally). turn_* columns use turns merged when gap <= merge_gap_sec."""
     rows = []
     for r in occ.itertuples(index=False):
         rows.append({
@@ -173,6 +180,7 @@ def speaker_summary(occ: pd.DataFrame, split_of: dict[str, str]) -> pd.DataFrame
             "overlap_2spk_sec": r.overlap_2spk_sec, "overlap_3plus_sec": r.overlap_3plus_sec,
             "num_segments": r.num_segments, "turn_count": r.turn_count,
             "mean_turn_sec": round(r.mean_turn_sec, 3), "median_turn_sec": r.median_turn_sec,
+            **({} if merge_gap_sec is None else {"turn_merge_rule": merge_rule(merge_gap_sec)}),
             "num_overlap_events": r.num_overlap_events, "num_unique_co_speakers": r.num_unique_co_speakers,
         })
     cols = ["recording_id", "domain", "split", "speaker_local_id", "dominance_rank"]

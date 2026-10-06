@@ -152,3 +152,39 @@ def test_jsonl_non_dict_lines(tmp_path):
     assert recs == [{"ok": 1}, {"ok": 2}]
     assert bad == [(2, "[1, 2]"), (4, '"str"')]
     assert json.loads(bad[0][1]) == [1, 2]
+
+
+# ------------------------------------------------------------------ L6: Windows replace retry
+
+
+def test_atomic_replace_retries_then_succeeds(tmp_path, monkeypatch):
+    real, calls = os.replace, []
+
+    def flaky(src, dst):
+        calls.append(dst)
+        if len(calls) < 3:
+            raise PermissionError(13, "in use")
+        return real(src, dst)
+
+    monkeypatch.setattr(io.os, "replace", flaky)
+    monkeypatch.setattr(io.time, "sleep", lambda s: None)
+    p = io.write_lines(["a"], tmp_path / "q.csv")
+    assert p.read_text(encoding="utf-8") == "a\n" and len(calls) == 3
+    assert sorted(x.name for x in tmp_path.iterdir()) == ["q.csv"]
+
+
+def test_atomic_replace_gives_clear_error_and_no_temp(tmp_path, monkeypatch):
+    target = tmp_path / "deep_audit_queue.csv"
+    target.write_text("old", encoding="utf-8")
+
+    def locked(src, dst):
+        raise PermissionError(13, "in use")
+
+    sleeps = []
+    monkeypatch.setattr(io.os, "replace", locked)
+    monkeypatch.setattr(io.time, "sleep", sleeps.append)
+    with pytest.raises(PermissionError, match="deep_audit_queue.csv.*open in another program"):
+        io.write_lines(["new"], target)
+    assert len(sleeps) == io.REPLACE_RETRIES - 1
+    assert target.read_text(encoding="utf-8") == "old"
+    assert sorted(x.name for x in tmp_path.iterdir()) == ["deep_audit_queue.csv"]

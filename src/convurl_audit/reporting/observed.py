@@ -10,6 +10,11 @@ Decisions (the brief was silent):
   inclusion-probability-weighted (Hajek) estimate are secondary figures.
 * Overlap confirmation = overlap_present == YES among YES/NO answers, per duration-bin x speaker-count
   stratum ("2spk|1.00-2.00"); control strata report the rate of YES (overlap heard where the RTTM has none).
+  An item's stratum is the cell its event actually falls in: items the sampler borrowed for an empty or thin
+  cell (selection_reason "borrowed_for:<bin>") are reported under their own bin, never the bin they filled.
+  Every cell of the grid is listed (populated strata first); a cell without items gets n=0 and value NaN with a "no items" note
+  (and, when the corpus has no RTTM event there, says so) - never a rate on 0 items.
+* Any rate with n == 0 is NaN with note "no items" (not "0/0").
 """
 from __future__ import annotations
 
@@ -19,6 +24,7 @@ import pandas as pd
 
 from ..common import schemas as S
 from . import stats as ST
+from .measured import OVERLAP_CELLS, overlap_cell_event_counts  # noqa: F401  (re-exported for stage)
 
 ERROR_LABELS = tuple(x for x in S.ANNOTATION_RESULT if x not in ("CORRECT", "UNCERTAIN"))
 MIN_PAIRS = 5
@@ -124,6 +130,9 @@ class _Obs:
                           "source": source, "note": note})
 
     def rate(self, category, metric, group, k, n, note=""):
+        if n == 0:
+            self.add(category, metric, group, math.nan, 0, note=note if note.startswith("no items") else "no items")
+            return
         p, lo, hi = ST.wilson(k, n)
         self.add(category, metric, group, p, n, lo, hi, note=note or f"{k}/{n}; Wilson 95% CI")
 
@@ -133,8 +142,19 @@ class _Obs:
         return df
 
 
+def _empty_cell_note(cell: str, corpus_events: dict[str, int] | None) -> str:
+    if corpus_events is None:
+        return "no items in this cell"
+    n = corpus_events.get(cell, 0)
+    if n == 0:
+        return ("no items: the corpus has 0 RTTM overlap events in this cell; the sampler filled its quota from "
+                "neighbouring bins (selection_reason borrowed_for:), and those items are reported under their own bin")
+    return f"no items reviewed in this cell ({n} RTTM overlap events in the corpus)"
+
+
 def observed_findings(findings: pd.DataFrame, seed: int, n_boot: int = 2000,
-                      queue_sizes: dict[str, int] | None = None) -> pd.DataFrame:
+                      queue_sizes: dict[str, int] | None = None,
+                      overlap_cell_events: dict[str, int] | None = None) -> pd.DataFrame:
     o = _Obs()
     pr = findings[findings["reviewer_id"] == "perceptual_reviewer"] if len(findings) else findings
     o.add("status", "perceptual_reviewer_items_reviewed", "ALL", int(len(pr)), len(pr), unit="items",
@@ -176,7 +196,16 @@ def observed_findings(findings: pd.DataFrame, seed: int, n_boot: int = 2000,
 
     # overlap validation ------------------------------------------------------------------
     ov = pr[pr["task_type"] == "OVERLAP"]
-    for stratum, g in sorted(ov.groupby("stratum"), key=lambda kv: kv[0]):
+    by_stratum = dict(sorted(ov.groupby("stratum"), key=lambda kv: kv[0]))
+    # populated strata first (as before), then every grid cell without items, in grid order
+    order = list(by_stratum) + [c for c in OVERLAP_CELLS if len(ov) and c not in by_stratum]
+    for stratum in order:
+        g = by_stratum.get(stratum)
+        if g is None:  # grid cell without items: report n=0, never a rate
+            note = _empty_cell_note(stratum, overlap_cell_events)
+            for metric in ("overlap_confirmed_rate", "speaker_count_matches_rttm", "uncertain_rate"):
+                o.rate("overlap_validation", metric, stratum, 0, 0, note=note)
+            continue
         dec = g[g["overlap_present"] != "UNCERTAIN"]
         k = int((dec["overlap_present"] == "YES").sum())
         if g["is_control"].any():

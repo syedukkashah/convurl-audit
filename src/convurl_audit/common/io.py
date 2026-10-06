@@ -13,6 +13,7 @@ import json
 import math
 import os
 import tempfile
+import time
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable, Iterator
@@ -41,6 +42,23 @@ _ARROW_TYPES = {
 # --------------------------------------------------------------------------------------------
 
 
+REPLACE_RETRIES = 5  # Windows: os.replace fails while the target is open elsewhere (e.g. Excel)
+REPLACE_BACKOFF_SEC = 0.2  # waits 0.2, 0.4, 0.8, 1.6 s between attempts
+
+
+def _replace_with_retry(src: Path, dst: Path) -> None:
+    for attempt in range(REPLACE_RETRIES):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError as e:
+            if attempt == REPLACE_RETRIES - 1:
+                raise PermissionError(
+                    e.errno, f"cannot replace '{dst}' after {REPLACE_RETRIES} attempts; it may be open in "
+                    "another program (e.g. Excel or the review app). Close it and re-run.") from e
+            time.sleep(REPLACE_BACKOFF_SEC * 2 ** attempt)
+
+
 @contextmanager
 def _atomic_path(path: Path | str) -> Iterator[Path]:
     """Yield a temp path in the target dir; on success fsync + os.replace onto ``path``."""
@@ -54,7 +72,7 @@ def _atomic_path(path: Path | str) -> Iterator[Path]:
         with open(tmp_path, "rb+") as fh:
             fh.flush()
             os.fsync(fh.fileno())
-        os.replace(tmp_path, path)
+        _replace_with_retry(tmp_path, path)
     except BaseException:
         try:
             tmp_path.unlink(missing_ok=True)

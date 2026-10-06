@@ -38,6 +38,7 @@ def test_run_manifest(fixture_cfg, tmp_path):
     d = json.loads(m.read_text(encoding="utf-8"))
     assert d["stage"] == "demo" and d["schema_version"] == S.SCHEMA_VERSION
     assert d["config_sha256"] == fixture_cfg.config_sha256 and d["run_name"] == "main"
+    assert d["data_root"] == fixture_cfg["data_root"]  # recorded separately; not part of config_sha256
     assert set(d["package_versions"]) == {"pandas", "numpy", "pyarrow", "soundfile", "PyYAML"}
     assert {"commit", "dirty"} <= set(d["git"])
     assert d["timing"]["started_at"] == "2026-01-01T00:00:00Z" and d["timing"]["finished_at"]

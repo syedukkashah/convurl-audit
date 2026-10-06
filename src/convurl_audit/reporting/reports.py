@@ -123,9 +123,16 @@ def human_section(ctx: Context) -> list[str]:
              & obs["metric"].isin(["overlap_confirmed_rate", "overlap_heard_rate"])]
     if len(ov):
         L += ["| cell | metric | rate | 95% CI | n | id |", "|---|---|---|---|---|---|"]
+        empty = []
         for _, r in ov.iterrows():
+            if int(r["n"]) == 0:  # never show a rate on 0 items
+                L.append(f"| {_md(r['group'])} | {r['metric']} | no items | - | 0 | {r['finding_id']} |")
+                empty.append(f"- {_md(r['group'])} [{r['finding_id']}]: {r['note']}")
+                continue
             L.append(f"| {_md(r['group'])} | {r['metric']} | {_pct(r['value'])} | {_pct(r['ci_low'])}-"
                      f"{_pct(r['ci_high'])} | {int(r['n'])} | {r['finding_id']} |")
+        L += ["", "Each item is counted in the cell its event falls in (items borrowed for a thin cell stay in "
+              "their own bin)."] + (["Cells without items:"] + empty if empty else [])
     else:
         L.append("No overlap-validation answers yet.")
     L += ["", "**B3. Recording conditions and language (quick scan, clip level)** [OBSERVED]", ""]
@@ -176,7 +183,7 @@ def audit_summary(ctx: Context) -> str:
           f"- RTTM extends past the UEM end in {v('recordings_rttm_beyond_uem')} recordings (politics "
           f"{v('rttm_beyond_uem_range_sec_politics')} s, scholar {v('rttm_beyond_uem_range_sec_scholar')} s); the UEM "
           f"ends {v('uem_end_before_wav_end_range_sec_scholar')} s before the WAV end in scholar recordings "
-          f"[{v.f('recordings_rttm_beyond_uem', 'rttm_beyond_uem_range_sec_scholar')}].",
+          f"[{v.f('recordings_rttm_beyond_uem', 'rttm_beyond_uem_range_sec_politics', 'rttm_beyond_uem_range_sec_scholar', 'uem_end_before_wav_end_range_sec_scholar')}].",
           ]
     tails = ctx.meas[ctx.meas["metric"].str.startswith("unannotated_tail_sec[")]
     gaps = ctx.meas[ctx.meas["metric"].str.startswith("largest_internal_gap_sec[")]
@@ -186,7 +193,8 @@ def audit_summary(ctx: Context) -> str:
                  + f" [{', '.join(tails['finding_id'].tolist() + gaps['finding_id'].tolist())}].")
     fl = ctx.meas[ctx.meas["category"] == "annotation_flags"]
     L.append("- Structural flags (different-speaker overlap is not a flag): "
-             + ", ".join(f"{r['metric'][5:]} {r['value']}" for _, r in fl.iterrows()) + ".")
+             + ", ".join(f"{r['metric'][5:]} {r['value']}" for _, r in fl.iterrows())
+             + f" [{', '.join(fl['finding_id'])}].")
     L += ["", "### A3. Speakers", "",
           f"- {v('num_speaker_occurrences')} speaker occurrences (labels are local to each recording); "
           f"{v('speakers_per_recording_min')}-{v('speakers_per_recording_max')} per recording (median "
@@ -200,10 +208,12 @@ def audit_summary(ctx: Context) -> str:
           f"{v('recordings_speaker_1_not_dominant')} recordings "
           f"[{v.f('dominant_speaker_share_median', 'max_to_min_speaker_speech_ratio_median', 'recordings_speaker_1_not_dominant')}].",
           "", "### A4. Turns (merge-gap dependence is a key finding)", "",
-          "| merge gap | turns | median turn (s) | turns < 1 s |", "|---|---|---|---|"]
+          "Same-speaker segments are merged into a turn when the gap between them is ≤ g (inclusive: "
+          "many gaps are exactly 0.10 s, 0.25 s or 0.50 s, so `<` would give different counts).", "",
+          "| merged when gap ≤ g | turns | median turn (s) | turns < 1 s |", "|---|---|---|---|"]
     for _, r in ctx.tables.turn_sensitivity[ctx.tables.turn_sensitivity["recording_id"] == "ALL"].sort_values(
             "merge_gap_sec").iterrows():
-        L.append(f"| {r['merge_gap_sec']:g} s | {int(r['num_turns']):,} | {r['median_turn_sec']:.2f} | {int(r['short_turns'])} |")
+        L.append(f"| g = {r['merge_gap_sec']:g} s | {int(r['num_turns']):,} | {r['median_turn_sec']:.2f} | {int(r['short_turns'])} |")
     L += ["", f"Raw segments: {v('num_segments')}. Turn count falls by {v('turn_count_drop_gap0_to_max_gap_pct')}% "
           f"between the smallest and largest gap [{v.f('turn_count_drop_gap0_to_max_gap_pct')}].", ""]
     L += ["### A5. Overlap (exact, from RTTM)", "",
@@ -251,7 +261,7 @@ def inferred(ctx: Context, v: _V) -> list[str]:
         f"between recordings, so small dev/test splits (3/4 recordings) give high-variance overlap metrics. "
         f"Evidence: {v.f('per_recording_overlap_pct_min', 'per_recording_overlap_pct_max', 'num_recordings_dev', 'num_recordings_test')}.",
         f"**INFERRED** - Turn-level statistics are definition-dependent (turn count changes by "
-        f"{v('turn_count_drop_gap0_to_max_gap_pct')}% across merge gaps); any reported turn statistic must state its gap. "
+        f"{v('turn_count_drop_gap0_to_max_gap_pct')}% across merge gaps); any reported turn statistic must state its rule (merged when gap ≤ g). "
         f"Evidence: {v.f('turn_count_drop_gap0_to_max_gap_pct')}.",
         f"**INFERRED** - Speaker-disjoint evaluation cannot be verified: speaker labels are local per recording and no "
         f"speaker metadata exists, so the same person may appear in train and test (leakage risk unmeasured). "
@@ -293,8 +303,9 @@ def research_readiness(ctx: Context) -> str:
     codeswitch = P if pending else f"Urdu-English mixed in {_ci(cs)} of quick-scan clips [OBSERVED]"
     ov_conf = ctx.obs[(ctx.obs["category"] == "overlap_validation") & (ctx.obs["metric"] == "overlap_confirmed_rate")]
     ovtxt = P if pending or ov_conf.empty else (
-        "overlap confirmed by ear: " + "; ".join(f"{r['group']} {_pct(r['value'])} (n={int(r['n'])})"
-                                                 for _, r in ov_conf.iterrows()) + " [OBSERVED]")
+        "overlap confirmed by ear: " + "; ".join(
+            f"{r['group']} " + (f"{_pct(r['value'])} (n={int(r['n'])})" if int(r["n"]) else "no items (n=0)")
+            for _, r in ov_conf.iterrows()) + " [OBSERVED]")
     occ = ctx.tables.speaker_occurrences
     entangled = occ.sort_values("overlap_ratio", ascending=False).head(3)
     ent = ", ".join(f"{r.recording_id}/{r.speaker_local_id} {100 * r.overlap_ratio:.0f}%" for r in entangled.itertuples())
@@ -312,7 +323,8 @@ def research_readiness(ctx: Context) -> str:
           f"{v('speaker_total_speech_min_sec')}-{v('speaker_total_speech_max_sec')} s (median "
           f"{v('speaker_total_speech_median_sec')} s) [MEASURED {v.f('dominant_speaker_share_median', 'max_to_min_speaker_speech_ratio_median', 'speaker_total_speech_median_sec')}].",
           f"- **How common are short turns?** {v('short_turns_lt1s_merge_gap_0s')} of {v('num_turns_merge_gap_0s')} "
-          f"turns < 1 s at gap 0 s, {v('short_turns_lt1s_merge_gap_0.5s')} of {v('num_turns_merge_gap_0.5s')} at 0.5 s; "
+          f"turns < 1 s when merged at gap ≤ 0 s, {v('short_turns_lt1s_merge_gap_0.5s')} of {v('num_turns_merge_gap_0.5s')} "
+          f"at gap ≤ 0.5 s; "
           f"{v('num_segments_lt_0.25s')} segments < 0.25 s [MEASURED {v.f('short_turns_lt1s_merge_gap_0s', 'short_turns_lt1s_merge_gap_0.5s', 'num_segments_lt_0.25s')}].",
           f"- **How much overlap?** {v('overlap_pct_of_speech_FULL')}% of speech ({v('overlap_sec_FULL')} s), "
           f"per recording {v('per_recording_overlap_pct_min')}-{v('per_recording_overlap_pct_max')}% "
@@ -341,7 +353,7 @@ def research_readiness(ctx: Context) -> str:
           f"- **Clean vs overlapped exposure?** {v('speakers_exposure_mostly_clean_lt5pct')} mostly clean, "
           f"{v('speakers_exposure_moderate_5_20pct')} moderate, {v('speakers_exposure_heavy_gt20pct')} heavy - enough to "
           f"form clean / moderate / heavy forget-set candidates [MEASURED {v.f('speakers_exposure_mostly_clean_lt5pct', 'speakers_exposure_moderate_5_20pct', 'speakers_exposure_heavy_gt20pct')}].",
-          f"- **Which speakers are heavily entangled?** Highest overlap ratios: {ent}; {v('speaker_pairs_with_overlap')} "
+          f"- **Which speakers are heavily entangled?** Highest overlap ratios (`speaker_occurrences.parquet`, MEASURED): {ent}; {v('speaker_pairs_with_overlap')} "
           f"overlapping speaker pairs (`pairwise_overlap.parquet`) [MEASURED {v.f('speaker_pairs_with_overlap')}].",
           "- **Candidate repeated speakers across recordings?** Unknown - labels are local and the optional recurrence "
           "module (speaker embeddings, H7) has not been run; identity fields stay null [INFERRED].",
@@ -354,7 +366,7 @@ def research_readiness(ctx: Context) -> str:
           f"Recording conditions: {P if pending else 'see audit_summary B3 [OBSERVED]'}.",
           f"- **Is long overlap rare?** {v('overlap_events_bin_>=5.00')} of {v('num_overlap_events_FULL')} events >= 5 s "
           f"[MEASURED {v.f('overlap_events_bin_>=5.00')}].",
-          f"- **Is 3+ speaker overlap rare?** Yes: {v('overlap_3spk_sec_FULL')} s of {v('overlap_sec_FULL')} s overlap, "
+          f"- **Is 3+ speaker overlap rare?** Yes [INFERRED]: {v('overlap_3spk_sec_FULL')} s of {v('overlap_sec_FULL')} s overlap, "
           f"no 4+ [MEASURED {v.f('overlap_3spk_sec_FULL', 'overlap_4plus_sec_FULL')}].",
           "- **Are recording domains narrow?** Yes - see above [MEASURED] [INFERRED].",
           f"- **Is speaker participation imbalanced?** Dominant speaker median share {v('dominant_speaker_share_median')} "
