@@ -216,8 +216,9 @@ When all three queues show *Queue finished*, close the black window, then zip th
 `review_results__perceptual_reviewer.jsonl`, with all your answers. You can also send partial results
 if asked; nothing is lost.
 
-A shorter version of this guide is inside the handoff folder:
-[`handoff_reviewer/README_FOR_REVIEWER.md`](handoff_reviewer/README_FOR_REVIEWER.md).
+The same guide ships inside the reviewer's zip as
+[`handoff_reviewer/README_FOR_REVIEWER.md`](handoff_reviewer/README_FOR_REVIEWER.md)
+(generated from this section; keep the two in sync if you edit either).
 
 ---
 
@@ -261,16 +262,37 @@ Any misalignment blocks delivery. `sampling_report.md` in the same folder shows 
 **4. Build the real queues** for all 38 recordings (writes to `handoff_reviewer\queues` and `\clips`):
 
 ```powershell
-.venv\Scripts\python.exe -m convurl_audit run --stages inventory,audio_qc,annotations,overlap,speakers,sampling,clips --subset all
+.venv\Scripts\python.exe -m convurl_audit run --stages inventory,audio_qc,annotations,overlap,speakers,sampling,clips,review_import,reporting --subset all
 ```
 
-**5. Send** the `handoff_reviewer` folder to the Perceptual Reviewer as a zip (clips included).
+The queues and clips are byte-identical to the `full_draft` ones you listened to (same seed, same data).
+**Never re-run `sampling`/`clips` on the main run after the zip has been sent**: the app warns the reviewer
+if a queue file no longer matches `queues\queue_lock.json`.
 
-**6. Blind double review (H6).** Open the app, choose **Audit Engineer**. You only see the
-`double_review` queue (~45 items). Don't look at the reviewer's answers first.
+**5. Package and send.**
 
-**7. Import results.** Put the returned `review_data` files into `handoff_reviewer\review_data\`
-(one `review_results__<reviewer>.jsonl` per reviewer), then run:
+```powershell
+.venv\Scripts\python.exe scripts\package_handoff.py
+```
+
+This writes `outputs\handoff\handoff_reviewer.zip` (~42 MB: app, README, labels, the three reviewer queues,
+304 clips, an empty `review_data\` folder) and `handoff_manifest.json` (sha256 of every file). It leaves out
+`double_review_queue.csv` and any saved answers. The zip is too big for most e-mail attachments: share it via
+Google Drive / OneDrive and tell the reviewer to start with `README_FOR_REVIEWER.md` inside it. Keep the manifest.
+
+**6. Blind double review (H6, ~1 h).** On your own machine, from the repo:
+
+```powershell
+.venv\Scripts\python.exe -m streamlit run handoff_reviewer\review_app\app.py
+```
+
+Choose **Audit Engineer**; you see only the `double_review` queue (45 items). Do it without looking at the
+reviewer's answers, the sampling tables or the H2 list for those items. Your answers go to
+`handoff_reviewer\review_data\review_results__audit_engineer.jsonl`.
+
+**7. Import results.** When the reviewer sends back their `review_data` zip, copy
+`review_results__perceptual_reviewer.jsonl` into `handoff_reviewer\review_data\` (next to your own file; never
+overwrite or edit either). Then run:
 
 ```powershell
 .venv\Scripts\python.exe -m convurl_audit run --stages review_import,reporting --subset all
@@ -278,7 +300,26 @@ Any misalignment blocks delivery. `sampling_report.md` in the same folder shows 
 
 This fills `outputs/tables/manual_audit_findings.parquet`, the agreement and observed-findings CSVs, and
 section B of `outputs/reports/audit_summary.md`. Invalid answer lines go to
-`data/01_intermediate/review_import/quarantine.jsonl` instead of failing the run.
+`data/01_intermediate/review_import/quarantine.jsonl` instead of failing the run; check
+`data/01_intermediate/review_import/import_summary.json` for the counts. Partial files can be imported at any
+time as a smoke test.
+
+**8. Finish.** Commit the two `review_results__*.jsonl` files and the regenerated `outputs/`, and tag the
+release `audit-v1`.
+
+### Status and what is left
+
+| Step | Status |
+|---|---|
+| Automated pipeline, QA checkpoints C1–C4, reproducibility gate | Done |
+| Real queues and clips in `handoff_reviewer\` (step 4) | Done; identical to `full_draft` |
+| Reviewer zip (step 5) | Built: `outputs\handoff\handoff_reviewer.zip` |
+| **H2 sanity listen** (step 3) | **Audit Engineer, before sending** |
+| **Send the zip** (step 5) | **Audit Engineer** |
+| **H3–H5 reviews** (~4 h of listening) | Perceptual Reviewer |
+| **H6 blind double review** (step 6, ~1 h) | **Audit Engineer** |
+| **Import, final report, tag `audit-v1`** (steps 7–8) | **Audit Engineer** |
+| Optional H7 repeated-speaker check | Not run (needs a decision; P2) |
 
 ### Where things are
 
