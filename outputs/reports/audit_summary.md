@@ -52,7 +52,7 @@ Figures: `outputs/figures/*.png`. Full numbers: `measured_findings.csv`; tables:
 
 **Pending - human review not yet done.** No review records have been imported, so no observed finding exists yet.
 
-Review queues have not been generated in this run yet (they are promoted to the handoff after the Audit Engineer's H2 sanity listen).
+Queue sizes (items): deep_audit 100, double_review 45, overlap_validation 90, quick_scan 114.
 Once `review_data/*.jsonl` files are in place, rerun `review_import,reporting`.
 
 ## C. Inferred limitations

@@ -1,2 +1,6 @@
 finding_id,category,metric,group,value,n,ci_low,ci_high,unit,evidence_type,source,note,data_status
-OBS-001,status,perceptual_reviewer_items_reviewed,ALL,0,0,,,items,OBSERVED,manual_audit_findings,pending - human review not yet done,NO_REVIEWS
+OBS-001,status,perceptual_reviewer_items_reviewed,ALL,0.0,0,,,items,OBSERVED,manual_audit_findings,pending - human review not yet done,NO_REVIEWS
+OBS-002,status,queue_completion,deep_audit,0.0,100,,,proportion,OBSERVED,manual_audit_findings,0/100 items answered,NO_REVIEWS
+OBS-003,status,queue_completion,double_review,0.0,45,,,proportion,OBSERVED,manual_audit_findings,0/45 items answered,NO_REVIEWS
+OBS-004,status,queue_completion,overlap_validation,0.0,90,,,proportion,OBSERVED,manual_audit_findings,0/90 items answered,NO_REVIEWS
+OBS-005,status,queue_completion,quick_scan,0.0,114,,,proportion,OBSERVED,manual_audit_findings,0/114 items answered,NO_REVIEWS
