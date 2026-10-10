@@ -38,3 +38,6 @@ configs/local.yaml
 # Synthetic fixture corpus is tiny and committed (overrides *.wav / *.zip above)
 !/tests/fixtures/fixture data/CONVURL/wav.zip
 !/tests/fixtures/fixture data/CONVURL/wav/wav/*.wav
+
+# Reviewer delivery zip (contains dataset audio; rebuild with scripts/package_handoff.py)
+outputs/handoff/
