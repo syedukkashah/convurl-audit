@@ -112,9 +112,13 @@ def queue_caption(q: str) -> str:
     return f"{pretty(q)}  ({d}/{n})"
 
 
-queue = st.sidebar.selectbox("Queue", queues, format_func=queue_caption,
-                             key=f"queue:{reviewer}")
+# The option labels must NOT contain progress counts: on Streamlit <= 1.52.x the widget id is
+# derived from the displayed labels, so a label that changes after every save gives the selectbox
+# a new id and resets it to the first queue. Counts are shown as plain captions instead.
+queue = st.sidebar.selectbox("Queue", queues, format_func=pretty, key=f"queue:{reviewer}")
+st.sidebar.caption(" · ".join(queue_caption(q) for q in queues))
 items = queue_items[queue]
+
 done, total = rc.progress(items, effective, queue)
 st.sidebar.progress(done / total if total else 1.0, text=f"{done} / {total} done")
 
