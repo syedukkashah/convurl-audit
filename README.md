@@ -314,11 +314,10 @@ release `audit-v1`.
 | Automated pipeline, QA checkpoints C1–C4, reproducibility gate | Done |
 | Real queues and clips in `handoff_reviewer\` (step 4) | Done; identical to `full_draft` |
 | Reviewer zip (step 5) | Built: `outputs\handoff\handoff_reviewer.zip` |
-| **H2 sanity listen** (step 3) | **Audit Engineer, before sending** |
-| **Send the zip** (step 5) | **Audit Engineer** |
-| **H3–H5 reviews** (~4 h of listening) | Perceptual Reviewer |
-| **H6 blind double review** (step 6, ~1 h) | **Audit Engineer** |
-| **Import, final report, tag `audit-v1`** (steps 7–8) | **Audit Engineer** |
+| H2 sanity listen (step 3), send the zip (step 5) | Done |
+| H3–H5 reviews | Done: 304/304 items (`review_results__perceptual_reviewer.jsonl`) |
+| H6 blind double review (step 6) | Done: 45/45 items (`review_results__audit_engineer.jsonl`) |
+| Import, final report, tag `audit-v1` (steps 7–8) | Done: 483 records, 0 quarantined |
 | Optional H7 repeated-speaker check | Not run (needs a decision; P2) |
 
 ### Where things are

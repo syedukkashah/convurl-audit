@@ -1,6 +1,6 @@
 # CONVURL audit summary
 
-Human-evidence status: **NO_REVIEWS**. Evidence types are kept separate (CLAUDE.md §22): A = measured on 100% of the data, B = observed by reviewers in a sample, C = inferred.
+Human-evidence status: **REAL**. Evidence types are kept separate (CLAUDE.md §22): A = measured on 100% of the data, B = observed by reviewers in a sample, C = inferred.
 
 ## A. Measured findings (whole corpus)
 
@@ -50,18 +50,81 @@ Figures: `outputs/figures/*.png`. Full numbers: `measured_findings.csv`; tables:
 
 ## B. Human-observed findings (sampled audio)
 
-**Pending - human review not yet done.** No review records have been imported, so no observed finding exists yet.
+Imported review rows: 349 (304 Perceptual Reviewer, 45 Audit Engineer double-review). Queue sizes (items): deep_audit 100, double_review 45, overlap_validation 90, quick_scan 114.
 
-Queue sizes (items): deep_audit 100, double_review 45, overlap_validation 90, quick_scan 114.
-Once `review_data/*.jsonl` files are in place, rerun `review_import,reporting`.
+**B1. Annotation correctness (deep audit)** [OBSERVED]
+
+- Headline error rate (random speech-time controls only): 3.3% (95% CI 0.6%-16.7%), n=30 [OBS-006]
+- Same, excluding minor boundary errors: 3.3% (95% CI 0.6%-16.7%), n=30 [OBS-007]
+- All deep-audit controls: 2.9% (95% CI 0.5%-14.5%), n=35 [OBS-009]
+- Inclusion-probability-weighted estimate (secondary, indicative): 4.3% (95% CI 0.7%-10.4%), n=100 [OBS-039]
+
+| stratum | error rate | 95% CI | n | id |
+|---|---|---|---|---|
+| gap_or_tail | 12.5% | 2.2%-47.1% | 8 | OBS-012 |
+| long_turn | 25.0% | 7.1%-59.1% | 8 | OBS-015 |
+| overlap_2spk | 8.3% | 1.5%-35.4% | 12 | OBS-018 |
+| overlap_3spk | 37.5% | 13.7%-69.4% | 8 | OBS-021 |
+| random_nonspeech_control | 0.0% | 0.0%-43.4% | 5 | OBS-024 |
+| random_speech_control | 3.3% | 0.6%-16.7% | 30 | OBS-027 |
+| short_turn | 12.5% | 2.2%-47.1% | 8 | OBS-030 |
+| speaker_change_no_overlap | 8.3% | 1.5%-35.4% | 12 | OBS-033 |
+| structural_flag | 0.0% | 0.0%-29.9% | 9 | OBS-036 |
+
+Per-stratum rates for targeted strata are NOT corpus error rates (targeted strata are deliberately over-sampled).
+
+**B2. Overlap perceptual validation** [OBSERVED]
+
+| cell | metric | rate | 95% CI | n | id |
+|---|---|---|---|---|---|
+| 2spk\|0.25-0.50 | overlap_confirmed_rate | 43.8% | 23.1%-66.8% | 16 | OBS-048 |
+| 2spk\|0.50-1.00 | overlap_confirmed_rate | 100.0% | 67.6%-100.0% | 8 | OBS-051 |
+| 2spk\|1.00-2.00 | overlap_confirmed_rate | 100.0% | 67.6%-100.0% | 8 | OBS-054 |
+| 2spk\|2.00-5.00 | overlap_confirmed_rate | 100.0% | 67.6%-100.0% | 8 | OBS-057 |
+| 2spk\|>=5.00 | overlap_confirmed_rate | 87.5% | 52.9%-97.8% | 8 | OBS-060 |
+| 3spk\|1.00-2.00 | overlap_confirmed_rate | 100.0% | 82.4%-100.0% | 18 | OBS-063 |
+| 3spk\|2.00-5.00 | overlap_confirmed_rate | 100.0% | 64.6%-100.0% | 7 | OBS-066 |
+| 3spk\|>=5.00 | overlap_confirmed_rate | 100.0% | 56.6%-100.0% | 5 | OBS-069 |
+| control_clean | overlap_heard_rate | 16.7% | 3.0%-56.4% | 6 | OBS-072 |
+| control_speaker_change | overlap_heard_rate | 16.7% | 3.0%-56.4% | 6 | OBS-074 |
+| 2spk\|<0.25 | overlap_confirmed_rate | no items | - | 0 | OBS-076 |
+| 3spk\|<0.25 | overlap_confirmed_rate | no items | - | 0 | OBS-079 |
+| 3spk\|0.25-0.50 | overlap_confirmed_rate | no items | - | 0 | OBS-082 |
+| 3spk\|0.50-1.00 | overlap_confirmed_rate | no items | - | 0 | OBS-085 |
+
+Each item is counted in the cell its event falls in (items borrowed for a thin cell stay in their own bin).
+Cells without items:
+- 2spk\|<0.25 [OBS-076]: no items: the corpus has 0 RTTM overlap events in this cell; the sampler filled its quota from neighbouring bins (selection_reason borrowed_for:), and those items are reported under their own bin
+- 3spk\|<0.25 [OBS-079]: no items: the corpus has 0 RTTM overlap events in this cell; the sampler filled its quota from neighbouring bins (selection_reason borrowed_for:), and those items are reported under their own bin
+- 3spk\|0.25-0.50 [OBS-082]: no items: the corpus has 0 RTTM overlap events in this cell; the sampler filled its quota from neighbouring bins (selection_reason borrowed_for:), and those items are reported under their own bin
+- 3spk\|0.50-1.00 [OBS-085]: no items: the corpus has 0 RTTM overlap events in this cell; the sampler filled its quota from neighbouring bins (selection_reason borrowed_for:), and those items are reported under their own bin
+
+**B3. Recording conditions and language (quick scan, clip level)** [OBSERVED]
+
+- audio_quality: CLEAN 95.6%, MODERATE 3.5%, DIFFICULT 0.9% (n=114 clips)
+- language_condition: URDU_DOMINANT 89.5%, URDU_ENGLISH_MIXED 9.6%, OTHER 0.9% (n=114 clips)
+- background: NONE 88.6%, MUSIC 0.9%, NOISE 10.5% (n=114 clips)
+
+**B4. Inter-reviewer agreement (blind double review)** [OBSERVED]
+
+| metric | variant | n | % agreement | kappa (95% CI) | status |
+|---|---|---|---|---|---|
+| overlap_present | full | 45 | 77.8% | 0.57 (0.32-0.79) | ok |
+| overlap_present | excl_uncertain | 44 | 79.5% | 0.59 (0.33-0.82) | ok |
+| audible_speaker_count | full | 45 | 71.1% | 0.53 (0.29-0.73) | ok |
+| audible_speaker_count | excl_uncertain | 45 | 71.1% | 0.53 (0.29-0.73) | ok |
+| annotation_result | full | 30 | 80.0% | -0.05 (-0.09-0.00) | ok |
+| annotation_result | excl_uncertain | 30 | 80.0% | -0.05 (-0.09-0.00) | ok |
+| annotation_result | collapsed_correct_vs_error | 30 | 80.0% | -0.10 (-0.19-0.00) | ok |
+| annotation_result | collapsed_with_uncertain | 30 | 80.0% | -0.10 (-0.19-0.00) | ok |
 
 ## C. Inferred limitations
 
 Interpretations, not whole-corpus measurements. Each names the evidence it rests on.
 
-1. **INFERRED** - CONVURL cannot supervise or evaluate staggered overlap onsets/offsets: every overlap is an identical duplicated interval. Evidence: MEAS-038, MEAS-035.
+1. **INFERRED** - CONVURL cannot supervise or evaluate staggered overlap onsets/offsets: every overlap is an identical duplicated interval. Evidence: MEAS-038, MEAS-035; overlap validation answers in section B2.
 2. **INFERRED** - Multi-party overlap is under-represented: 3-speaker overlap is 422 s and there is no 4+ overlap. Evidence: MEAS-093, MEAS-094, MEAS-104.
-3. **INFERRED** - Long overlap is a minority: 273 of 2234 events (12.2%) last >= 5 s. Whether this reflects the conversations or the annotation style needs listening (pending). Evidence: MEAS-113, MEAS-095.
+3. **INFERRED** - Long overlap is a minority: 273 of 2234 events (12.2%) last >= 5 s. Whether this reflects the conversations or the annotation style needs listening (see B2). Evidence: MEAS-113, MEAS-095.
 4. **INFERRED** - Overlap density varies roughly 0.42%-19.17% between recordings, so small dev/test splits (3/4 recordings) give high-variance overlap metrics. Evidence: MEAS-116, MEAS-117, MEAS-005, MEAS-006.
 5. **INFERRED** - Turn-level statistics are definition-dependent (turn count changes by 37.3% across merge gaps); any reported turn statistic must state its rule (merged when gap ≤ g). Evidence: MEAS-087.
 6. **INFERRED** - Speaker-disjoint evaluation cannot be verified: speaker labels are local per recording and no speaker metadata exists, so the same person may appear in train and test (leakage risk unmeasured). Evidence: MEAS-056, MEAS-020.
@@ -70,4 +133,4 @@ Interpretations, not whole-corpus measurements. Each names the evidence it rests
 9. **INFERRED** - Scores depend on the scoring region: RTTM runs past the UEM in 33 recordings and some audio is unannotated; FULL vs UEM scope must be fixed before comparing systems. Evidence: MEAS-046, MEAS-098.
 10. **INFERRED** - Domain coverage is narrow: only two source domains (recording IDs `politics(N)` and `scholar(N)`). Evidence: MEAS-002, MEAS-003.
 11. **INFERRED** - Provenance and licensing are unclear (no README/licence, original archive missing); redistribution or extension terms are unknown. Evidence: MEAS-020; CLAUDE.md §0.
-12. **INFERRED (pending)** - Annotation reliability cannot be characterised yet: human review has not been done.
+12. **INFERRED** - Sampled annotation reliability: headline error rate 3.3% (95% CI 0.6%-16.7%), n=30 [OBS-006]; extrapolation to the corpus assumes the random controls are representative.

@@ -1,9 +1,9 @@
 metric,variant,n_pairs,n_pairs_with_uncertain,percent_agreement,pa_ci_low,pa_ci_high,kappa,kappa_ci_low,kappa_ci_high,status,note,data_status
-overlap_present,full,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
-overlap_present,excl_uncertain,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
-audible_speaker_count,full,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
-audible_speaker_count,excl_uncertain,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
-annotation_result,full,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
-annotation_result,excl_uncertain,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
-annotation_result,collapsed_correct_vs_error,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
-annotation_result,collapsed_with_uncertain,0,0,,,,,,,insufficient data,n=0 < 5 paired answers,NO_REVIEWS
+overlap_present,full,45,1,0.7777777777777778,0.6444444444444445,0.8888888888888888,0.5652173913043479,0.3194556776584726,0.7897392053464207,ok,,REAL
+overlap_present,excl_uncertain,44,1,0.7954545454545454,0.6590909090909091,0.9090909090909091,0.5909090909090908,0.3254291679554594,0.8170478170478169,ok,,REAL
+audible_speaker_count,full,45,0,0.7111111111111111,0.5772222222222222,0.8444444444444444,0.5304975922953452,0.2869042678195907,0.7303197444678609,ok,,REAL
+audible_speaker_count,excl_uncertain,45,0,0.7111111111111111,0.5772222222222222,0.8444444444444444,0.5304975922953452,0.2869042678195907,0.7303197444678609,ok,,REAL
+annotation_result,full,30,0,0.8,0.6333333333333333,0.9333333333333333,-0.04651162790697646,-0.08695652173913064,0.0,ok,,REAL
+annotation_result,excl_uncertain,30,0,0.8,0.6333333333333333,0.9333333333333333,-0.04651162790697646,-0.08695652173913064,0.0,ok,,REAL
+annotation_result,collapsed_correct_vs_error,30,0,0.8,0.6333333333333333,0.9333333333333333,-0.09756097560975548,-0.1904761904761905,0.0,ok,,REAL
+annotation_result,collapsed_with_uncertain,30,0,0.8,0.6333333333333333,0.9333333333333333,-0.09756097560975548,-0.1904761904761905,0.0,ok,,REAL

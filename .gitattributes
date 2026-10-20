@@ -2,3 +2,17 @@
 # Never let git normalise them (or the binary audio).
 tests/fixtures/fixture?data/** -text
 tests/fixtures/sample_tables/** binary
+
+# Original CONVURL annotations must check out byte-identical to outputs/logs/qa/original_hashes.json
+# regardless of core.autocrlf. RTTM/LST and train.uem are CRLF in the release; dev/test.uem are stored verbatim.
+Conversations?in?the?wild/CONVURL/CONVURL/convurl.*.rttm text eol=crlf
+Conversations?in?the?wild/CONVURL/CONVURL/convurl.*.lst text eol=crlf
+Conversations?in?the?wild/CONVURL/CONVURL/convurl.train.uem text eol=crlf
+Conversations?in?the?wild/CONVURL/CONVURL/convurl.dev.uem -text
+Conversations?in?the?wild/CONVURL/CONVURL/convurl.test.uem -text
+
+# Queues are pinned by sha256 in queue_lock.json and review results carry those hashes: never convert.
+handoff_reviewer/queues/** -text
+handoff_reviewer/review_data/** -text
+# Exported byte-exact by scripts/export_labels.py (checked by tests).
+handoff_reviewer/review_app/labels.json -text

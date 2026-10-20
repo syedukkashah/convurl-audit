@@ -1,6 +1,6 @@
 # CONVURL research readiness
 
-Human-evidence status: **NO_REVIEWS**. Tags: [MEASURED id] whole-corpus number, [OBSERVED] sampled human judgement, [INFERRED] interpretation.
+Human-evidence status: **REAL**. Tags: [MEASURED id] whole-corpus number, [OBSERVED] sampled human judgement, [INFERRED] interpretation.
 
 ## 1. Diarization readiness
 
@@ -9,13 +9,13 @@ Human-evidence status: **NO_REVIEWS**. Tags: [MEASURED id] whole-corpus number, 
 - **How common are short turns?** 1,059 of 8,479 turns < 1 s when merged at gap ≤ 0 s, 679 of 5,314 at gap ≤ 0.5 s; 15 segments < 0.25 s [MEASURED MEAS-077, MEAS-086, MEAS-033].
 - **How much overlap?** 7.52% of speech (6,358.35 s), per recording 0.42-19.17% [MEASURED MEAS-090, MEAS-116, MEAS-117].
 - **How much 3+ speaker overlap?** 422 s 3-speaker, 0 s 4+; max 3 simultaneous [MEASURED MEAS-093, MEAS-104].
-- **How reliable are annotations in sampled regions?** [OBSERVED - pending: human review not yet done]. Overlap: [OBSERVED - pending: human review not yet done]. Structural caveat: overlap is encoded as identical duplicated intervals, so onset/offset staggering is absent [MEASURED MEAS-038].
+- **How reliable are annotations in sampled regions?** headline sampled error rate 3.3% (95% CI 0.6%-16.7%), n=30 [OBS-006] [OBSERVED]. Overlap: overlap confirmed by ear: 2spk|0.25-0.50 43.8% (n=16); 2spk|0.50-1.00 100.0% (n=8); 2spk|1.00-2.00 100.0% (n=8); 2spk|2.00-5.00 100.0% (n=8); 2spk|>=5.00 87.5% (n=8); 3spk|1.00-2.00 100.0% (n=18); 3spk|2.00-5.00 100.0% (n=7); 3spk|>=5.00 100.0% (n=5); 2spk|<0.25 no items (n=0); 3spk|<0.25 no items (n=0); 3spk|0.25-0.50 no items (n=0); 3spk|0.50-1.00 no items (n=0) [OBSERVED]. Structural caveat: overlap is encoded as identical duplicated intervals, so onset/offset staggering is absent [MEASURED MEAS-038].
 
 ## 2. Transcription readiness
 
 - **Do usable transcripts exist?** No - 0 transcript files [MEASURED MEAS-020].
 - **Speaker-attributed? Time-aligned? Overlap represented?** Not applicable: no transcripts exist. Only speaker-time RTTM is available; it is time-aligned to 0.01 s and represents overlap only as identical intervals [MEASURED MEAS-038].
-- **Is code-switching common enough to need explicit handling?** [OBSERVED - pending: human review not yet done].
+- **Is code-switching common enough to need explicit handling?** Urdu-English mixed in 9.6% (95% CI 5.5%-16.5%), n=114 [OBS-101] of quick-scan clips [OBSERVED].
 - Audio is 8000 Hz telephone bandwidth, which constrains ASR model choice [MEASURED MEAS-015] [INFERRED].
 
 ## 3. Unlearning / privacy readiness
@@ -29,12 +29,12 @@ Human-evidence status: **NO_REVIEWS**. Tags: [MEASURED id] whole-corpus number, 
 
 ## 4. Dataset-extension readiness
 
-- **Under-represented conditions?** Two domains only (20 politics, 18 scholar), all 8 kHz [MEASURED MEAS-002, MEAS-015]. Recording conditions: [OBSERVED - pending: human review not yet done].
+- **Under-represented conditions?** Two domains only (20 politics, 18 scholar), all 8 kHz [MEASURED MEAS-002, MEAS-015]. Recording conditions: see audit_summary B3 [OBSERVED].
 - **Is long overlap rare?** 273 of 2,234 events >= 5 s [MEASURED MEAS-113].
 - **Is 3+ speaker overlap rare?** Yes [INFERRED]: 422 s of 6,358.35 s overlap, no 4+ [MEASURED MEAS-093, MEAS-094].
 - **Are recording domains narrow?** Yes - see above [MEASURED] [INFERRED].
 - **Is speaker participation imbalanced?** Dominant speaker median share 0.2995 (max 0.5653); 52 speakers never overlap [MEASURED MEAS-072, MEAS-064].
-- **Are language conditions diverse enough?** [OBSERVED - pending: human review not yet done].
+- **Are language conditions diverse enough?** Urdu-English mixed in 9.6% (95% CI 5.5%-16.5%), n=114 [OBS-101] of quick-scan clips [OBSERVED].
 
 ## 5. Gaps that block or qualify use
 
